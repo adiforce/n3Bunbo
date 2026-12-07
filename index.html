@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穩紮穩打 N3 文法小卡</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5cc8b0">
+<meta name="apple-mobile-web-app-title" content="N3文法">
+<style>
+:root{--bg:#f1fbf8;--card:#fff;--pink:#c4ecdf;--mint:#d4f3e6;--sky:#d6ebff;--lemon:#fff3c4;--coral:#12a08a;--ink:#4a3f47}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 16px 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:760px;margin:auto}
+header h1{font-size:18px;margin:0;flex:1 1 auto}
+#q{flex:1 1 160px;padding:9px 14px;border:2px solid var(--pink);border-radius:999px;font-size:15px;outline:none;background:#fff}
+#q:focus{border-color:var(--coral)}
+#nav{max-width:760px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;flex-wrap:wrap}
+#nav button{border:0;background:var(--pink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+#nav button.on{background:var(--coral);color:#fff}
+main{max-width:760px;margin:auto;padding:8px 16px 60px}
+.unit{font-size:14px;color:#5e8a80;margin:18px 0 8px;font-weight:700}
+.card{background:var(--card);border-radius:22px;box-shadow:0 4px 0 var(--pink);margin-bottom:22px;overflow:hidden;border:2px solid var(--pink)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.no{background:var(--lemon);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.title{font-size:26px;font-weight:800;color:var(--coral)}
+.scene{position:relative;height:130px;margin:10px 14px;border-radius:16px;background:linear-gradient(var(--sky) 0 72%,var(--mint) 72%);overflow:hidden;cursor:pointer}
+.scene .e{position:absolute;font-size:38px;line-height:1}
+.scene .g{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:11px;background:#fff9;border-radius:99px;padding:1px 8px}
+.pop{position:absolute;background:var(--coral);color:#fff;font-weight:800;border-radius:12px;padding:2px 10px;font-size:20px}
+.sec{padding:0 16px 10px}
+.lab{display:inline-block;font-size:12px;font-weight:700;background:var(--sky);border-radius:8px;padding:1px 8px;margin-bottom:4px}
+.formula{font-size:16px;line-height:1.7;background:var(--lemon);border-radius:12px;padding:6px 12px}
+.explain{line-height:1.8;font-size:15px}
+.ex{border:2px dashed var(--pink);border-radius:14px;padding:8px 12px;margin:8px 0;cursor:pointer;transition:.15s}
+.ex:hover{background:#effbf7}
+.ex .jp{font-size:19px;font-weight:700}
+.ex .zh{font-size:14px;margin-top:2px}
+.ex .more{display:none;margin-top:6px;font-size:14px;line-height:1.7;background:var(--mint);border-radius:10px;padding:6px 10px}
+.ex.open .more{display:block}
+.hint{font-size:12px;color:#7aa39a}
+.cmp{background:var(--pink);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;margin:0 16px 16px}
+.empty{text-align:center;color:#5e8a80;padding:40px}
+/* animations */
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes wiggle{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+@keyframes bite{0%,15%{transform:scale(1)}30%{transform:scale(.7)}45%{transform:scale(.7)}60%{transform:scale(.4)}75%,90%{transform:scale(.4);opacity:1}100%{transform:scale(1)}}
+@keyframes chew{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes walkto{0%{left:6%}70%,100%{left:58%}}
+@keyframes land{0%,60%{transform:scale(1)}75%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes drive{0%{left:-20%}100%{left:105%}}
+@keyframes bump{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes walkr{0%{left:4%}100%{left:60%}}
+@keyframes pophop{0%,60%,100%{opacity:0;transform:translateY(6px)}70%,95%{opacity:1;transform:translateY(0)}}
+.leg rect{transform-box:fill-box;transform-origin:50% 0}
+.kid .l rect{animation:swA .5s ease-in-out infinite}
+.kid .r rect{animation:swB .5s ease-in-out infinite}
+.kid.still .leg rect{animation:none}
+.kid.chew .head{transform-box:fill-box;transform-origin:50% 100%;animation:chew2 .5s ease-in-out infinite}
+@keyframes swA{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}
+@keyframes swB{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
+@keyframes chew2{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(7deg) translateY(1px)}}
+.wig{animation:wig .8s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+.jump{animation:jump 1s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.apple{transform-box:fill-box;transform-origin:50% 100%;animation:bite2 3s infinite}
+@keyframes bite2{0%,10%{transform:scale(1)}30%,40%{transform:scale(.72)}60%,70%{transform:scale(.42)}85%{transform:scale(.42);opacity:1}86%{opacity:0}100%{transform:scale(1);opacity:1}}
+.mvni{animation:mvni 3.2s ease-out infinite}
+@keyframes mvni{0%{transform:translateX(0)}70%,100%{transform:translateX(190px)}}
+.mvhe{animation:mvhe 3.5s linear infinite}
+@keyframes mvhe{0%{transform:translateX(0)}100%{transform:translateX(130px)}}
+.mvbus{animation:mvbus 4.5s linear infinite}
+@keyframes mvbus{0%{transform:translateX(0)}100%{transform:translateX(430px)}}
+.bounce{animation:bnc .35s ease-in-out infinite}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pls 1.2s ease-in-out infinite}
+@keyframes pls{0%,100%{transform:translate(0,-50px) scale(1)}50%{transform:translate(0,-50px) scale(1.15)}}
+@keyframes popin{0%,60%{opacity:0;transform:translateY(6px)}72%,95%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+#pager{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;padding:10px;background:#fffc;backdrop-filter:blur(6px);border-top:2px solid var(--pink)}
+#pager button{border:0;background:var(--coral);color:#fff;font-size:15px;font-weight:700;border-radius:999px;padding:9px 18px;cursor:pointer}
+#pager button:disabled{background:#cfe7df;cursor:default}
+#pinfo{font-weight:700;min-width:90px;text-align:center}
+main{padding-bottom:90px}
+.mvka{animation:mvka 3.6s linear infinite}
+@keyframes mvka{0%{transform:translateX(0)}100%{transform:translateX(190px)}}
+.mvma{animation:mvma 3.6s ease-out infinite}
+@keyframes mvma{0%{transform:translateX(0)}75%,100%{transform:translateX(205px)}}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:growx 3.6s ease-out infinite}
+@keyframes growx{0%{transform:scaleX(.02)}75%,100%{transform:scaleX(1)}}
+.mvmi{animation:mvmi 3.6s ease-out infinite}
+@keyframes mvmi{0%{transform:translateX(0)}60%,100%{transform:translateX(105px)}}
+.paper{animation:paperfly 3.6s infinite}
+@keyframes paperfly{0%,60%{opacity:0;transform:translate(0,0)}61%{opacity:1;transform:translate(0,0)}72%{opacity:1;transform:translate(34px,-18px)}84%{opacity:1;transform:translate(66px,8px)}85%,100%{opacity:0;transform:translate(66px,8px)}}
+.appear{transform-box:fill-box;transform-origin:50% 100%;animation:app 4s infinite backwards}
+@keyframes app{0%{transform:scale(0);opacity:0}10%{transform:scale(1.2);opacity:1}16%,84%{transform:scale(1);opacity:1}94%,100%{transform:scale(0);opacity:0}}
+.dash{animation:dashm 1s linear infinite}
+@keyframes dashm{to{stroke-dashoffset:-12}}
+.jump2{animation:jump 1.4s ease-in-out infinite}
+.beat{transform-box:fill-box;transform-origin:50% 50%;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes beatp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.spot{opacity:.5;animation:spotp 1.6s ease-in-out infinite}
+@keyframes spotp{0%,100%{opacity:.3}50%{opacity:.7}}
+.puff{transform-box:fill-box;transform-origin:50% 50%;animation:puff 2s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.seq{transform-box:fill-box;transform-origin:50% 100%;animation:seq 4.5s infinite backwards;opacity:0}
+@keyframes seq{0%{opacity:0;transform:scale(.5)}5%{opacity:1;transform:scale(1.2)}10%,28%{opacity:1;transform:scale(1)}33%,100%{opacity:0;transform:scale(.5)}}
+.giant{transform-box:fill-box;transform-origin:50% 100%;animation:giant 3s ease-in-out infinite}
+@keyframes giant{0%{transform:scale(.6)}50%,80%{transform:scale(2.3)}100%{transform:scale(.6)}}
+.mvtu{animation:mvtu 7s linear infinite}
+@keyframes mvtu{0%{transform:translateX(0)}100%{transform:translateX(170px)}}
+.cfall{animation:cfall 4s infinite}
+@keyframes cfall{0%,18%{opacity:1;transform:translateY(0)}32%,100%{opacity:0;transform:translateY(26px)}}
+.cslide{opacity:0;animation:cslide 4s infinite}
+@keyframes cslide{0%,30%{opacity:0;transform:translateX(30px)}42%,88%{opacity:1;transform:translateX(0)}96%,100%{opacity:0;transform:translateX(0)}}
+.cin{opacity:0;animation:cin 4s infinite}
+@keyframes cin{0%,20%{opacity:0;transform:translateY(-22px)}34%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0}}
+.seq4{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:seq4 6s infinite backwards}
+@keyframes seq4{0%{opacity:0;transform:scale(.6)}4%{opacity:1;transform:scale(1.1)}8%,22%{opacity:1;transform:scale(1)}26%,100%{opacity:0;transform:scale(.6)}}
+.mvroll{animation:mvroll 3s linear infinite}
+@keyframes mvroll{from{transform:translateX(0)}to{transform:translateX(190px)}}
+.rot{transform-box:fill-box;transform-origin:50% 50%;animation:spin .9s linear infinite}
+.push{animation:push 6s linear infinite}
+@keyframes push{from{transform:translateX(0)}to{transform:translateX(22px)}}
+.rotslow{transform-box:fill-box;transform-origin:50% 50%;animation:rot53 6s linear infinite}
+@keyframes rot53{to{transform:rotate(53deg)}}
+.drop{opacity:0;stroke:#5aa0ff;stroke-width:3;stroke-linecap:round;animation:drop 1s linear infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(0)}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(50px)}}
+.dash2cat{animation:dash2 3.2s ease-in infinite}
+@keyframes dash2{0%,40%{transform:translateX(0)}62%,100%{transform:translateX(150px)}}
+.excl{opacity:0;animation:excl 3.2s infinite}
+@keyframes excl{0%,34%{opacity:0;transform:translateY(4px)}40%,56%{opacity:1;transform:translateY(0)}62%,100%{opacity:0}}
+.mvtu2{animation:mvtu2 9s linear infinite}
+@keyframes mvtu2{from{transform:translateX(0)}to{transform:translateX(165px)}}
+.mvfast{animation:mvfast 2.6s ease-out infinite}
+@keyframes mvfast{0%{transform:translateX(0)}80%,100%{transform:translateX(205px)}}
+.hand{transform-origin:0 0;animation:spin .9s linear infinite}
+.zz{opacity:0;animation:zz 3s infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-26px)}}
+.chk{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:chk 3s infinite}
+@keyframes chk{0%,80%{opacity:0;transform:scale(.4)}88%{opacity:1;transform:scale(1.3)}95%,100%{opacity:1;transform:scale(1)}}
+.nib{transform-box:fill-box;transform-origin:50% 100%;animation:nib 3s infinite}
+@keyframes nib{0%,20%{transform:scale(1)}40%,70%{transform:scale(.8)}100%{transform:scale(1)}}
+.tofr{animation:tofr 3.4s ease-in-out infinite}
+@keyframes tofr{0%,10%{opacity:1;transform:translate(0,0) scale(1)}60%{opacity:1;transform:translate(120px,-26px) scale(.9)}85%{opacity:1;transform:translate(166px,-22px) scale(.55)}95%,100%{opacity:0;transform:translate(166px,-22px) scale(.4)}}
+.vanish{transform-box:fill-box;transform-origin:50% 100%;animation:vanish 3.4s infinite}
+@keyframes vanish{0%,20%{opacity:1;transform:scale(1)}32%,92%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.mvrain{animation:mvrain 6s linear infinite}
+@keyframes mvrain{from{transform:translateX(0)}to{transform:translateX(170px)}}
+.tcome{animation:tcome 3s ease-out infinite}
+@keyframes tcome{0%{transform:translateX(0)}70%,100%{transform:translateX(-135px)}}
+.tgo{animation:tgo 3s ease-in infinite}
+@keyframes tgo{0%{transform:translateX(0)}80%,100%{transform:translateX(150px)}}
+.apple2{transform-box:fill-box;transform-origin:50% 100%;animation:bite3 3s infinite}
+@keyframes bite3{0%,10%{transform:scale(1);opacity:1}30%,40%{transform:scale(.72)}60%,85%{transform:scale(.42);opacity:1}88%,99%{transform:scale(.42);opacity:0}100%{transform:scale(1);opacity:1}}
+.mvx{animation:mvx var(--t,3.2s) ease-in-out infinite}
+@keyframes mvx{0%,12%{transform:translateX(0)}72%,100%{transform:translateX(var(--dx,100px))}}
+.swapA{animation:swA2 4s infinite}.swapB{animation:swB2 4s infinite}
+@keyframes swA2{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes swB2{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.doorp{transform-box:fill-box;transform-origin:0 50%;animation:doorp 4s ease-in-out infinite}
+@keyframes doorp{0%,25%{transform:scaleX(1)}50%,90%{transform:scaleX(.3)}100%{transform:scaleX(1)}}
+.flick{animation:flick 1.3s steps(1) infinite}
+@keyframes flick{0%{fill:#9fd8ff}50%{fill:#ffe9a8}}
+.bow{transform-box:fill-box;transform-origin:50% 100%;animation:bow 2.6s ease-in-out infinite}
+@keyframes bow{0%,20%,100%{transform:rotate(0)}45%,75%{transform:rotate(20deg)}}
+.shake{animation:shake .4s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.grow2{transform-box:fill-box;transform-origin:50% 100%;animation:grow2 3.5s ease-in-out infinite}
+@keyframes grow2{0%,10%{transform:scale(.5)}70%,100%{transform:scale(1.4)}}
+.pin{opacity:0;animation:popin 3.2s infinite}
+.press{animation:press 4s infinite}
+@keyframes press{0%,45%{transform:translateY(0)}50%,95%{transform:translateY(4px)}100%{transform:translateY(0)}}
+.scene .g{white-space:nowrap}
+#sbox{position:relative;flex:1 1 160px;display:flex}
+#sbox #q{width:100%}
+#sug{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:#fff;border:2px solid var(--pink);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:340px;overflow:auto;z-index:50}
+#sug[hidden]{display:none}
+#sug .it{padding:9px 14px;cursor:pointer;border-bottom:1px solid #eefaf6;font-size:14px;display:flex;flex-direction:column;gap:2px}
+#sug .it:last-child{border-bottom:0}
+#sug .it:hover,#sug .it.act{background:var(--pink)}
+#sug .it b{color:var(--coral);margin-right:6px}
+#sug .it small{color:#6f8580;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sug mark{background:var(--lemon);color:inherit;border-radius:3px}
+#sug .none{padding:12px 14px;color:#6f8580;font-size:13px}
+#navbar{max-width:760px;margin:0 auto;padding:0 16px 8px}
+#pinT{border:0;background:var(--lemon);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--ink);margin-left:6px}#pinT.on{background:var(--coral);color:#fff}
+.pinb{margin-left:auto;border:0;background:#eef4f2;border-radius:999px;width:38px;height:38px;font-size:19px;cursor:pointer;filter:grayscale(1);opacity:.55;transition:.15s}.pinb.on{background:var(--lemon);filter:none;opacity:1;transform:rotate(-20deg)}
+#navT{border:0;background:var(--mint);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--ink)}
+#nav[hidden]{display:none}
+@keyframes kwalk{0%,6%{transform:translateX(0)}42%,100%{transform:translateX(32px)}}@keyframes doorp2{0%,50%{transform:scaleX(1)}60%,90%{transform:scaleX(.3)}100%{transform:scaleX(1)}}.kwalk{animation:kwalk 4s ease-in-out infinite}.kv1{animation:kv1 4s infinite}.kv2{opacity:0;animation:kv2 4s infinite}@keyframes kv1{0%,42%{opacity:1}43%,100%{opacity:0}}@keyframes kv2{0%,42%{opacity:0}43%,100%{opacity:1}}.d2 .doorp{animation:doorp2 4s ease-in-out infinite}
+.kid .arm{transform-box:fill-box;transform-origin:50% 0}
+.kid .al{animation:armA .5s ease-in-out infinite}.kid .ar{animation:armB .5s ease-in-out infinite}
+.kid.still .arm{animation:none}
+.kid.reach .ar{animation:aReach 1.8s ease-in-out infinite}
+.kid.wave .ar{animation:aWave .7s ease-in-out infinite}
+.kid.give .ar{animation:aGive 2.4s ease-in-out infinite}
+.kid.eat .ar{animation:aEat 1.1s ease-in-out infinite}
+.kid.cheer .ar{animation:aCheerR .6s ease-in-out infinite}.kid.cheer .al{animation:aCheerL .6s ease-in-out infinite}
+.kid.write .ar{animation:aWrite .5s ease-in-out infinite}
+.kid.think .ar{animation:none;transform:rotate(-150deg)}
+.kid.k78 .ar{animation:aK78 4s ease-in-out infinite}
+@keyframes armA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes armB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes aReach{0%,100%{transform:rotate(0)}15%{transform:rotate(-86deg)}30%{transform:rotate(-76deg)}45%{transform:rotate(-88deg)}60%{transform:rotate(-76deg)}75%{transform:rotate(-86deg)}90%{transform:rotate(0)}}
+@keyframes aWave{0%,100%{transform:rotate(-145deg)}50%{transform:rotate(-105deg)}}
+@keyframes aGive{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(-82deg)}}
+@keyframes aEat{0%,100%{transform:translate(0,0) rotate(-30deg) scaleY(1)}40%,60%{transform:translate(0,0) rotate(167deg) scaleY(.66)}}
+@keyframes aCheerR{0%,100%{transform:rotate(-165deg)}50%{transform:rotate(-135deg)}}
+@keyframes aCheerL{0%,100%{transform:rotate(165deg)}50%{transform:rotate(135deg)}}
+@keyframes aWrite{0%,100%{transform:rotate(-55deg)}50%{transform:rotate(-70deg)}}
+@keyframes aK78{0%,40%{transform:rotate(0)}46%{transform:rotate(-88deg)}52%{transform:rotate(-72deg)}60%{transform:rotate(-88deg)}68%{transform:rotate(-72deg)}76%{transform:rotate(-88deg)}90%{transform:rotate(-88deg)}96%,100%{transform:rotate(0)}}
+.kid.cross .al{animation:none;transform:rotate(-66deg) scaleY(1.65)}.kid.cross .ar{animation:none;transform:rotate(66deg) scaleY(1.65)}
+@keyframes drip{0%{opacity:0;transform:translateY(-6px)}25%{opacity:1}100%{opacity:0;transform:translateY(15px)}}
+.drip{animation:drip 1.1s ease-in infinite}
+.kid.game .al{animation:none;transform:rotate(-78deg)}.kid.game .ar{animation:aGame .28s ease-in-out infinite}
+@keyframes aGame{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-68deg)}}
+/* 開場＋首頁 */
+body.lock{overflow:hidden}
+#intro,#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;background:var(--bg);transition:opacity .7s}
+#intro{z-index:300;justify-content:center}
+#home{z-index:200;overflow-y:auto;justify-content:flex-start;padding:20px 0 40px}
+#intro.out,#home.out{opacity:0;pointer-events:none}
+#stage{width:min(94vw,520px,calc((100vh - 110px)*1.25),calc((100dvh - 110px)*1.25));aspect-ratio:300/240;border-radius:26px;overflow:hidden;border:3px solid var(--pink);box-shadow:0 6px 0 var(--pink)}
+#stage svg{width:100%;height:100%;display:block}
+#ld{width:min(94vw,520px);margin-top:18px;text-align:center;font-weight:800;color:var(--ink)}
+#ld .bar{height:14px;border-radius:99px;background:#fff;border:2px solid var(--pink);overflow:hidden;margin-top:6px}
+#ld .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fe0ca,#12a08a);border-radius:99px}
+#skip{margin-top:10px;font-size:12px;color:#5e8a80}
+.walk{animation:approach 4.2s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes approach{from{transform:translate(45px,128px) scale(.3)}to{transform:translate(118px,182px) scale(1)}}
+.kvA{animation:vOff 0s 4.2s forwards}.kvB{opacity:0;animation:vOn 0s 4.2s forwards}
+@keyframes vOff{to{opacity:0}}@keyframes vOn{to{opacity:1}}
+.kid.hold .al,.kid.hold .ar{animation:none;transform:rotate(-70deg)}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(var(--dx,24px))}}
+.spinS{transform-box:fill-box;transform-origin:center;animation:spinS 18s linear infinite}
+@keyframes spinS{to{transform:rotate(360deg)}}
+.shout{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:shout .5s 4.3s both,shk .5s 4.9s ease-in-out infinite}
+@keyframes shout{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+.hbox{width:min(94vw,520px)}
+.hhello{font-size:20px;font-weight:800;text-align:center;margin:6px 0 12px}
+.cd{background:linear-gradient(135deg,#c4ecdf,#dcebff);border:2px solid var(--pink);border-radius:22px;box-shadow:0 4px 0 var(--pink);text-align:center;padding:14px 10px}
+.cdl{font-size:14px;font-weight:700;color:#5e8a80}
+.cdn{font-size:20px;font-weight:800}.cdn b{font-size:64px;color:var(--coral);line-height:1.1;margin-right:4px}
+.cds{font-size:13px;margin-top:2px}
+.hlab{font-size:14px;font-weight:800;color:#5e8a80;margin:18px 4px 8px}
+.hbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.hbtn button{flex:1 1 30%;border:0;border-radius:999px;padding:11px 8px;font-size:14px;font-weight:800;cursor:pointer;background:var(--pink);color:var(--ink)}
+.hbtn button.pri{background:var(--coral);color:#fff}
+header h1{cursor:pointer}
+/* 適應畫面、禁止左右拉動 */
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+html:has(body.lock){overflow:hidden}
+#home{height:100vh;height:100dvh;overflow:hidden;padding:10px 0 12px;justify-content:center}
+#home .hbox{display:flex;flex-direction:column;max-height:100%;min-height:0}
+#home .hhello{margin:0 0 8px}
+#home .cd{padding:8px 10px;flex:none}
+#home .cdn b{font-size:clamp(40px,8vh,64px)}
+#home .hlab{margin:10px 4px 6px;flex:none}
+#home .card{flex:0 1 auto;min-height:0;overflow:hidden;margin-bottom:0}
+#home .scene{height:130px;flex:none}
+#home .formula{overflow:hidden;font-size:15px;line-height:1.5;max-height:calc(4.5em + 12px)}
+#home .ex .jp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#home .hbtn{flex:none;margin-top:10px}
+#home .hbtn button{padding:9px 6px;font-size:13px;flex:1 1 22%}
+#home .formula.fade{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+
+#hsbox{position:relative;flex:none;margin:0 0 10px}
+#hq{width:100%;box-sizing:border-box;padding:11px 16px;border:2px solid var(--pink);border-radius:999px;font-size:16px;outline:none;background:#fff}
+#hq:focus{border-color:var(--coral)}
+#hsug{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:#fff;border:2px solid var(--pink);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:55vh;overflow:auto;z-index:60}
+#hsug[hidden]{display:none}
+#hsug .it{padding:9px 14px;cursor:pointer;border-bottom:1px solid #eefaf6;font-size:14px;display:flex;flex-direction:column;gap:2px}
+#hsug .it:last-child{border-bottom:0}
+#hsug .it:hover,#hsug .it.act{background:var(--pink)}
+#hsug .it b{color:var(--coral);margin-right:6px}
+#hsug .it small{color:#6f8580;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hsug mark{background:var(--lemon);color:inherit;border-radius:3px}
+#hsug .none{padding:12px 14px;color:#6f8580;font-size:13px}
+@media (max-height:600px){#home .secf{display:none}}
+@media (max-height:760px){#home .hhello{display:none}#home .secex{display:none}}
+@media (max-height:640px){#home .hlab{margin:6px 4px 4px}#home .formula{max-height:calc(3em + 12px)}#home .scene{height:112px;margin:6px 14px}#home .scene>*{transform-origin:0 0}}
+/* N3 追加動畫 */
+.climb{animation:climb 3.6s ease-in-out infinite}
+@keyframes climb{0%,12%{transform:translate(0,0)}72%,100%{transform:translate(78px,-90px)}}
+.thdrop{transform-box:fill-box;transform-origin:50% 100%;animation:thdrop 3.6s ease-in-out infinite}
+@keyframes thdrop{0%,12%{transform:scaleY(1)}72%,100%{transform:scaleY(.28)}}
+.barup{transform-box:fill-box;transform-origin:50% 100%;animation:barup 3.2s ease-out infinite backwards}
+@keyframes barup{0%{transform:scaleY(0)}45%,100%{transform:scaleY(1)}}
+</style>
+</head>
+<body class="lock">
+<div id="home" class="out"></div>
+<div id="intro"><div id="stage"></div><div id="ld"><div id="ldl">読み込み中… <span id="ldp">0%</span></div><div class="bar"><i id="ldb"></i></div></div><div id="skip">點一下可跳過</div></div>
+<header>
+  <h1 id="homeBtn" title="回首頁">🍀 穩紮穩打 N3 文法小卡</h1>
+  <div id="sbox"><input id="q" placeholder="搜尋：について、比較、被動…" autocomplete="off"><div id="sug" hidden></div></div>
+</header>
+<div id="navbar"><button id="navT" type="button"></button> <button id="pinT" type="button"></button></div>
+<div id="nav" hidden></div>
+<main id="list"></main>
+<div id="pager"><button id="prevB">◀ 上一個</button><span id="pinfo"></span><button id="nextB">下一個 ▶</button></div>
+
+<script>
+/* ===== 場景模板（共用動畫，每張卡只選一個） ===== */
+const KID=(cls='')=>`<g class="kid ${cls}">
+<g class="leg l"><rect x="-8" y="22" width="7" height="17" rx="3.5" fill="#f2c4a0"/><ellipse cx="-3" cy="40" rx="6.5" ry="3.2" fill="#fff" stroke="#e0c9d4" stroke-width="1"/></g>
+<g class="leg r"><rect x="1" y="22" width="7" height="17" rx="3.5" fill="#f2c4a0"/><ellipse cx="6" cy="40" rx="6.5" ry="3.2" fill="#fff" stroke="#e0c9d4" stroke-width="1"/></g>
+<rect x="-12" y="3" width="24" height="24" rx="9" fill="#fff" stroke="#4a3f47" stroke-width="1.8"/>
+<path d="M-13 21 H13 L14 31 Q14 33 12 33 H2 L0 27 L-2 33 H-12 Q-14 33 -14 31Z" fill="#ff9a3c"/>
+<g transform="translate(-12,9)"><g class="arm al"><rect x="-2.6" y="0" width="5.2" height="13" rx="2.6" fill="#f2c4a0"/><circle cx="0" cy="14" r="3.3" fill="#f2c4a0"/></g></g><g class="head">
+<g fill="#5a3d2e"><circle cx="-2" cy="-16" r="20"/><circle cx="-2" cy="-36" r="8"/><circle cx="-15" cy="-31" r="8"/><circle cx="12" cy="-31" r="8"/><circle cx="-22" cy="-18" r="8"/><circle cx="-19" cy="-5" r="7"/><circle cx="20" cy="-20" r="7"/></g>
+<circle cx="2" cy="-9" r="16.5" fill="#ffe1c9"/>
+<circle cx="9" cy="-10" r="2.4" fill="#4a3f47"/><circle cx="13" cy="-3" r="2.8" fill="#ff9aa8" opacity=".75"/>
+<path d="M6 -1 Q9 3 12 -1" stroke="#4a3f47" fill="none" stroke-width="1.5" stroke-linecap="round"/></g><g transform="translate(12,9)"><g class="arm ar"><rect x="-2.6" y="0" width="5.2" height="13" rx="2.6" fill="#f2c4a0"/><circle cx="0" cy="14" r="3.3" fill="#f2c4a0"/></g></g></g>`;
+const CAT=`<g><path d="M20 22 Q42 14 35 -4" stroke="#ffa24d" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M33 16 L38 12 M37 6 L42 4 M36 -1 L41 -3" stroke="#d9691a" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="0" cy="18" rx="21" ry="15" fill="#ffa24d"/>
+<path d="M-12 6 L-6 12 M-4 4 L-1 11 M5 4 L3 11 M13 7 L8 12" stroke="#d9691a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="0" cy="-5" r="17" fill="#ffa24d"/>
+<path d="M-15 -15 L-13 -33 L-3 -20Z M15 -15 L13 -33 L3 -20Z" fill="#ffa24d"/>
+<path d="M-12 -19 L-12 -27 L-6 -21Z M12 -19 L12 -27 L6 -21Z" fill="#ffb8c8"/>
+<path d="M0 -21 V-13 M-6 -20 L-5 -14 M6 -20 L5 -14" stroke="#d9691a" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M-17 -4 H-11 M-17 1 L-11 0 M17 -4 H11 M17 1 L11 0" stroke="#d9691a" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="0" cy="2" rx="7" ry="5" fill="#fff3e0"/>
+<circle cx="-6" cy="-6" r="2.3" fill="#4a3f47"/><circle cx="6" cy="-6" r="2.3" fill="#4a3f47"/>
+<path d="M-1.5 -1 H1.5 L0 1Z" fill="#ff8aa0"/>
+<path d="M-3 3 Q0 5.5 3 3" stroke="#4a3f47" fill="none" stroke-width="1.4" stroke-linecap="round"/></g>`;
+const SCHOOL=`<g><rect x="-34" y="-30" width="68" height="46" fill="#ffe0a3"/><path d="M-41 -30 L0 -56 L41 -30Z" fill="#ff8f7a"/>
+<rect x="-8" y="-4" width="16" height="20" rx="3" fill="#8b6b4a"/><rect x="-27" y="-21" width="13" height="13" rx="2" fill="#bfe3ff"/><rect x="14" y="-21" width="13" height="13" rx="2" fill="#bfe3ff"/>
+<line x1="0" y1="-56" x2="0" y2="-74" stroke="#8b6b4a" stroke-width="2"/><path d="M0 -74 L15 -69 L0 -63Z" fill="#ff6b4a"/></g>`;
+const BUS=`<g><rect x="-42" y="-28" width="84" height="40" rx="11" fill="#ffd35c"/>
+<rect x="-33" y="-19" width="16" height="15" rx="3" fill="#bfe3ff"/><rect x="-12" y="-19" width="16" height="15" rx="3" fill="#bfe3ff"/><rect x="9" y="-19" width="14" height="15" rx="3" fill="#bfe3ff"/><path d="M27 -19 H36 Q40 -19 40 -14 V-4 H27Z" fill="#bfe3ff"/>
+<circle cx="40" cy="6" r="3.2" fill="#fff"/><rect x="-42" y="2" width="84" height="4" fill="#ff9ec4"/>
+<g transform="translate(-22,14)"><g class="spin"><circle r="10" fill="#4a3f47"/><circle r="4" fill="#ddd"/><line x1="-8" y1="0" x2="8" y2="0" stroke="#ddd" stroke-width="2"/></g></g>
+<g transform="translate(22,14)"><g class="spin"><circle r="10" fill="#4a3f47"/><circle r="4" fill="#ddd"/><line x1="-8" y1="0" x2="8" y2="0" stroke="#ddd" stroke-width="2"/></g></g></g>`;
+const TREE=`<g><rect x="-4" y="-6" width="8" height="26" fill="#a47a52"/><circle cx="0" cy="-16" r="18" fill="#7fd1a3"/></g>`;
+const SVG=b=>`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:0;width:100%;height:100%">${b}</svg>`;
+
+const FLAG=(c)=>`<g><rect x="-2" y="-40" width="4" height="40" fill="#8b6b4a"/><path d="M2 -40 H24 L18 -32 L24 -24 H2Z" fill="${c}"/></g>`;
+const ROAD=(x1,x2,cls='')=>`<rect class="${cls}" x="${x1}" y="94" width="${x2-x1}" height="8" rx="4" fill="#f3d9a8"/>`;
+const CAKE=`<g><rect x="-15" y="-15" width="30" height="15" rx="4" fill="#ffb3cc"/><rect x="-15" y="-20" width="30" height="7" rx="3.5" fill="#fff"/><circle cx="0" cy="-24" r="4" fill="#ff4d6d"/></g>`;
+const BANANA=`<g><path d="M-14 -6 Q0 10 15 -20" stroke="#ffd84d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M15 -20 l3 -5" stroke="#8b6b4a" stroke-width="3" stroke-linecap="round"/></g>`;
+const APPLE=`<g><circle cx="0" cy="-12" r="12" fill="#ff5a5a"/><path d="M0 -24 Q2 -31 7 -31" stroke="#6b4a2f" fill="none" stroke-width="2.4"/><ellipse cx="7" cy="-28" rx="5" ry="2.6" fill="#6fcf97"/></g>`;
+const MAILBOX=`<g><rect x="-3" y="-4" width="6" height="26" fill="#8b6b4a"/><rect x="-16" y="-30" width="32" height="28" rx="8" fill="#ff6b4a"/><rect x="-9" y="-19" width="18" height="4" rx="2" fill="#7a2e20"/></g>`;
+const HEART=`<path d="M0 6 C-13 -4 -7 -15 0 -8 C7 -15 13 -4 0 6Z" fill="#ff5a7a"/>`;
+
+
+const BASKET=`<g><circle r="24" fill="#ff8a3d" stroke="#4a3f47" stroke-width="1.6"/><path d="M-24 0 H24 M0 -24 V24" stroke="#4a3f47" stroke-width="1.6" fill="none"/><path d="M-17 -17 Q-8 0 -17 17 M17 -17 Q8 0 17 17" stroke="#4a3f47" stroke-width="1.6" fill="none"/></g>`;
+const VOLLEY=`<g><defs><clipPath id="vc"><circle r="20"/></clipPath></defs><circle r="20" fill="#fff"/><g clip-path="url(#vc)" fill="none" stroke-width="5"><path d="M-22 -6 Q0 -18 22 -6" stroke="#3b82f6"/><path d="M-22 7 Q0 -5 22 7" stroke="#ffd84d"/><path d="M-6 -22 Q10 0 -6 22" stroke="#3b82f6"/></g><circle r="20" fill="none" stroke="#4a3f47" stroke-width="1.6"/></g>`;
+
+const TURTLE=`<g><path d="M-18 -4 L-24 -2 L-18 -1Z" fill="#a8e0b8"/><rect x="-10" y="-5" width="6" height="5" rx="2" fill="#a8e0b8"/><rect x="5" y="-5" width="6" height="5" rx="2" fill="#a8e0b8"/><circle cx="17" cy="-10" r="6" fill="#a8e0b8" stroke="#4a3f47" stroke-width="1.2"/><circle cx="19.5" cy="-11" r="1.4" fill="#4a3f47"/><path d="M-16 -4 Q-16 -22 0 -22 Q16 -22 16 -4Z" fill="#5fc08a" stroke="#4a3f47" stroke-width="1.4"/><path d="M-7 -20 L-3 -12 H4 L8 -20 M-3 -12 L-6 -4 M4 -12 L7 -4" stroke="#3b9e68" stroke-width="1.3" fill="none"/></g>`;
+const BADGE=t=>`<rect x="-22" y="-17" width="44" height="22" rx="11" fill="#ff6b4a"/><text y="-1.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">${t}</text>`;
+
+const CLOUD=`<g fill="#fff"><ellipse cx="0" cy="0" rx="24" ry="12"/><ellipse cx="-17" cy="4" rx="14" ry="10"/><ellipse cx="17" cy="4" rx="15" ry="10"/></g>`;
+const RAIN=(x0,n,gap,y0,st)=>Array.from({length:n},(_,i)=>`<line class="drop" x1="${x0+i*gap}" y1="${y0}" x2="${x0+i*gap-2}" y2="${y0+9}" style="animation-delay:${(i*st).toFixed(2)}s"/>`).join('');
+const CLOCK=`<g><circle r="16" fill="#fff" stroke="#4a3f47" stroke-width="2"/><line class="hand" x1="0" y1="0" x2="0" y2="-11" stroke="#4a3f47" stroke-width="2" stroke-linecap="round"/><line x1="0" y1="0" x2="7" y2="0" stroke="#ff6b4a" stroke-width="2" stroke-linecap="round"/></g>`;
+const SUN=`<g><circle r="10" fill="#ffd84d"/><g stroke="#ffb82e" stroke-width="2.5" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="-19"/><line x1="0" y1="15" x2="0" y2="19"/><line x1="-15" y1="0" x2="-19" y2="0"/><line x1="15" y1="0" x2="19" y2="0"/><line x1="10" y1="-10" x2="13" y2="-13"/><line x1="-10" y1="-10" x2="-13" y2="-13"/><line x1="10" y1="10" x2="13" y2="13"/><line x1="-10" y1="10" x2="-13" y2="13"/></g></g>`;
+const CHECK=`<path d="M-12 0 L-4 9 L13 -10" stroke="#2fbf71" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const NOSIGN=`<g><circle r="22" fill="none" stroke="#e5484d" stroke-width="5"/><line x1="-16" y1="-16" x2="16" y2="16" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/></g>`;
+const XSIGN=`<g stroke="#e5484d" stroke-width="7" stroke-linecap="round"><line x1="-14" y1="-14" x2="14" y2="14"/><line x1="14" y1="-14" x2="-14" y2="14"/></g>`;
+const OKSIGN=`<circle r="17" fill="none" stroke="#2fbf71" stroke-width="6"/>`;
+const SWEAT=`<path d="M0 -9 Q7 2 0 7 Q-7 2 0 -9Z" fill="#7fc4ff"/>`;
+const BOOK=(c,w)=>`<rect x="${-w/2}" y="-11" width="${w}" height="10" rx="2" fill="${c}" stroke="#4a3f47" stroke-width="1.2"/>`;
+const FRIDGE=(c)=>`<g><rect x="-20" y="-64" width="40" height="64" rx="6" fill="#dff1ff" stroke="#4a3f47" stroke-width="1.6"/><line x1="-20" y1="-38" x2="20" y2="-38" stroke="#4a3f47" stroke-width="1.6"/><rect x="12" y="-58" width="3" height="14" rx="1.5" fill="#4a3f47"/><rect x="12" y="-32" width="3" height="14" rx="1.5" fill="#4a3f47"/>${c?`<rect x="-14" y="-32" width="24" height="26" rx="3" fill="#fff" opacity=".85"/><g transform="translate(-2,-8) scale(.6)">${CAKE}</g>`:''}</g>`;
+const STEP=(n,x,d)=>`<g transform="translate(${x},64)"><g class="appear" style="animation-delay:${d}s"><circle r="12" fill="#ff6b4a"/><text y="5" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">${n}</text></g></g>`;
+const CHIP=(t,d)=>`<g transform="translate(205,52)"><g class="seq4" style="animation-delay:${d}s"><rect x="-74" y="-17" width="148" height="34" rx="17" fill="#fff" stroke="#ff6b4a" stroke-width="2.5"/><text y="6" font-size="17" font-weight="800" fill="#4a3f47" text-anchor="middle">${t}</text></g></g>`;
+const TBL=`<rect x="170" y="80" width="80" height="8" rx="3" fill="#c8a27a"/><rect x="180" y="88" width="6" height="12" fill="#c8a27a"/><rect x="234" y="88" width="6" height="12" fill="#c8a27a"/>`;
+const TX=(x,y,t,cls,col,extra='')=>`<text class="${cls}" x="${x}" y="${y}" font-size="32" font-weight="800" fill="${col}" ${extra}>${t}</text>`;
+const DOTPATH=`<path d="M95 98 H292" stroke="#e8c88a" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/>`;
+
+const K=(x,c='still')=>`<g transform="translate(${x},60)">${KID(c)}</g>`;
+const KB=(x)=>`<g transform="translate(${x},60)"><g class="bow">${KID('still')}</g></g>`;
+const AT=(x,y,s,sc)=>`<g transform="translate(${x},${y})${sc?` scale(${sc})`:''}">${s}</g>`;
+const AN=(c,s,st='')=>`<g class="${c}" style="${st}">${s}</g>`;
+const P=(x,t)=>`<div class="pop" style="left:calc(50% ${x>=150?'+':'-'} ${Math.abs(x-150)}px);top:6px">${t}</div>`;
+const G=t=>`<div class="g">${t}</div>`;
+const CHIPW=(t,d,w=180,fs=16)=>`<g transform="translate(195,52)"><g class="seq4" style="animation-delay:${d}s"><rect x="${-w/2}" y="-17" width="${w}" height="34" rx="17" fill="#fff" stroke="#ff6b4a" stroke-width="2.5"/><text y="6" font-size="${fs}" font-weight="800" fill="#4a3f47" text-anchor="middle">${t}</text></g></g>`;
+const CH4=a=>K(40)+a.map((t,i)=>CHIPW(t,i*1.5)).join('');
+const BUB=(x,y,w,t,tx,tip=-3,fs=12)=>`<g><path d="M${tx} ${y+25} L${tx+tip} ${y+36} L${tx+9} ${y+25}Z" fill="#fff" stroke="#4a3f47" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${w}" height="26" rx="10" fill="#fff" stroke="#4a3f47" stroke-width="1.5"/><rect x="${tx+1}" y="${y+23}" width="7" height="3.4" fill="#fff"/><text x="${x+w/2}" y="${y+18}" font-size="${fs}" font-weight="800" fill="#4a3f47" text-anchor="middle">${t}</text></g>`;
+const THB=(x,y,w,h,inner)=>`<circle cx="${x-12}" cy="${y+h+8}" r="2.5" fill="#fff" stroke="#4a3f47" stroke-width="1.3"/><circle cx="${x-4}" cy="${y+h+1}" r="4" fill="#fff" stroke="#4a3f47" stroke-width="1.3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" stroke="#4a3f47" stroke-width="1.5"/>${inner}`;
+const LBL=(x,y,t,fs=13,c='#4a3f47')=>`<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" fill="${c}" text-anchor="middle">${t}</text>`;
+const ARW=(x1,x2,y,c='#ff6b4a')=>{const d=x2>x1?-9:9;return `<path d="M${x1} ${y} H${x2} M${x2+d} ${y-7} L${x2} ${y} L${x2+d} ${y+7}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const SENSEI=`<g><rect x="-8" y="24" width="7" height="21" rx="3" fill="#44506b"/><rect x="1" y="24" width="7" height="21" rx="3" fill="#44506b"/><ellipse cx="-6" cy="46" rx="6.5" ry="3" fill="#4a3f47"/><ellipse cx="3" cy="46" rx="6.5" ry="3" fill="#4a3f47"/>
+<rect x="-13" y="-5" width="26" height="33" rx="9" fill="#7d93d6" stroke="#4a3f47" stroke-width="1.4"/><path d="M-5 -5 L-3 9 L-1 -5Z" fill="#ff6b4a"/>
+<circle cx="0" cy="-21" r="15" fill="#ffe1c9"/><path d="M15 -19 Q17 -38 0 -37 Q-15 -37 -15 -25 Q-8 -31 3 -30 Q11 -29 15 -19Z" fill="#9aa0ad"/>
+<circle cx="-8" cy="-21" r="5" fill="#fff" fill-opacity=".5" stroke="#4a3f47" stroke-width="1.4"/><path d="M-3 -21 H13" stroke="#4a3f47" stroke-width="1.4"/><circle cx="-8" cy="-21" r="1.8" fill="#4a3f47"/>
+<path d="M-11 -12 Q-8 -9.5 -5 -12" stroke="#4a3f47" fill="none" stroke-width="1.4" stroke-linecap="round"/></g>`;
+const SEN=x=>AT(x,52,SENSEI);
+const GIFT=`<g><rect x="-11" y="-18" width="22" height="18" rx="2" fill="#ff8fb1" stroke="#4a3f47" stroke-width="1.2"/><rect x="-2" y="-18" width="4" height="18" fill="#ffd84d"/><path d="M0 -18 Q-10 -29 -8 -19 M0 -18 Q10 -29 8 -19" stroke="#ffd84d" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const DOOR=`<g><rect x="-19" y="-58" width="38" height="58" rx="2" fill="#6b4a2f"/><rect x="-16" y="-55" width="32" height="55" fill="#fff6d8"/><g class="doorp"><rect x="-16" y="-55" width="32" height="55" fill="#c8935a" stroke="#4a3f47" stroke-width="1.2"/><circle cx="10" cy="-27" r="2.5" fill="#ffd84d"/></g></g>`;
+const STAR=`<path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffd84d"/>`;
+const UMB=`<g><path d="M-22 0 Q0 -30 22 0Z" fill="#ff8fb1" stroke="#4a3f47" stroke-width="1.2"/><path d="M0 0 V20 Q0 26 -5 24" stroke="#4a3f47" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+const MTN=`<g><path d="M-52 0 L0 -60 L52 0Z" fill="#8fb8e8"/><path d="M-13 -45 L0 -60 L13 -45 L6 -41 L0 -47 L-6 -41Z" fill="#fff"/></g>`;
+const TV=`<g><rect x="-30" y="-46" width="60" height="38" rx="5" fill="#4a3f47"/><rect class="flick" x="-25" y="-41" width="50" height="28" rx="3" fill="#9fd8ff"/><rect x="-4" y="-8" width="8" height="5" fill="#4a3f47"/><rect x="-16" y="-3" width="32" height="3" rx="1.5" fill="#4a3f47"/></g>`;
+const SLEEPCAT=`${CAT}<circle cx="-6" cy="-6" r="3.4" fill="#ffa24d"/><circle cx="6" cy="-6" r="3.4" fill="#ffa24d"/><path d="M-9 -6 Q-6 -3 -3 -6 M3 -6 Q6 -3 9 -6" stroke="#4a3f47" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const ZZZ=(x,y)=>`<text class="zz" x="${x}" y="${y}" font-size="14" font-weight="800" fill="#6aa0e8">z</text><text class="zz" style="animation-delay:1s" x="${x+8}" y="${y-6}" font-size="18" font-weight="800" fill="#6aa0e8">Z</text>`;
+const GCLOUD=CLOUD.replace('#fff','#c3ccd8');
+const PAPER=`<g><rect x="-16" y="-24" width="32" height="40" rx="3" fill="#fff" stroke="#4a3f47" stroke-width="1.4"/><text y="3" font-size="17" font-weight="800" fill="#e5484d" text-anchor="middle">30</text><path d="M-9 9 H9" stroke="#e5484d" stroke-width="2"/></g>`;
+const BOOKS=(x,n)=>[['#ffb3cc',46],['#a8d8ff',40],['#ffe08a',44],['#b8e8c8',38]].slice(0,n).map((b,i)=>AT(x,98-11*i,BOOK(b[0],b[1]))).join('');
+const PLATE=x=>`<ellipse cx="${x}" cy="97" rx="24" ry="4.5" fill="#fff" stroke="#c9d3df"/>`;
+
+const BX=(x,y,w,h,f,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const PK=['#ffe3ee','#ff6b4a'],MT=['#dff6ea','#2fa56f'],BL=['#dcebff','#3b82f6'];
+const NOTE=`<text font-size="26" font-weight="800" fill="#ff6b4a" text-anchor="middle">♪</text>`;
+
+const WAVE=`<g fill="none" stroke="#ff9aa8" stroke-width="3" stroke-linecap="round"><path class="swapA" d="M122 62 Q116 54 122 46"/><path class="swapA" d="M134 60 Q126 50 134 40"/><path class="swapA" d="M146 62 Q140 54 146 46"/></g>`;
+
+/* ===== N3 專用小道具 ===== */
+const TL='#12a08a';
+const MTL=['#dff6f0','#12a08a'];
+const ENV=`<g><rect x="-14" y="-10" width="28" height="20" rx="2" fill="#fff" stroke="#4a3f47" stroke-width="1.4"/><path d="M-14 -10 L0 2 L14 -10" stroke="#4a3f47" stroke-width="1.4" fill="none"/></g>`;
+const SIGN=(w,t,fs=14)=>`<g><rect x="-3" y="-10" width="6" height="40" fill="#8b6b4a"/><rect x="${-w/2}" y="-40" width="${w}" height="32" rx="6" fill="#fff" stroke="#4a3f47" stroke-width="1.6"/><text y="-18" font-size="${fs}" font-weight="800" fill="#4a3f47" text-anchor="middle">${t}</text></g>`;
+const TAXI=BUS.replace('#ffd35c','#ffe45c')+`<rect x="-14" y="-38" width="28" height="11" rx="3" fill="#4a3f47"/><text y="-29.5" font-size="8" font-weight="800" fill="#ffe45c" text-anchor="middle">TAXI</text>`;
+const RIB=`<path d="M-8 -42 L-19 -50 L-19 -35Z M-8 -42 L3 -50 L3 -35Z" fill="#ff6b9a"/><circle cx="-8" cy="-42" r="3.2" fill="#ff6b9a"/>`;
+const SPROUT=x=>`<path d="M${x} 97 V89 M${x} 91 q-6 -8 -10 -5 M${x} 91 q6 -8 10 -5" stroke="#2fa56f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const THERMO=x=>`<rect x="${x-6}" y="20" width="12" height="62" rx="6" fill="#fff" stroke="#4a3f47" stroke-width="1.6"/><rect class="thdrop" x="${x-3}" y="28" width="6" height="58" rx="3" fill="#e5484d"/><circle cx="${x}" cy="88" r="10" fill="#e5484d" stroke="#4a3f47" stroke-width="1.6"/>`;
+const BAR=(x,h,d)=>`<g class="barup" style="animation-delay:${d}s"><rect x="${x-18}" y="${96-h}" width="36" height="${h}" rx="5" fill="#bfe3ff" stroke="#4a3f47" stroke-width="1.4"/></g>`;
+
+const SCENES={
+/* 第01單元 */
+n01:SVG(K(40)+`<polygon class="spot" points="175,0 110,98 240,98" fill="#fff59a"/>`+LBL(150,72,'東京に',26)+AN('appear',LBL(214,72,'は',32,TL),'animation-delay:.5s'))+G('「東京に」＋は＝說到在東京的話…'),
+n02:SVG(K(40,'still give')+AT(252,98,MAILBOX)+AN('appear',AT(112,44,ENV)+LBL(160,50,'母から',15),'animation-delay:0s')+AN('appear',AT(112,78,ENV)+LBL(168,84,'弟からも',15,TL),'animation-delay:1.2s'))+G('媽媽寄信來，弟弟「也」寄來了'),
+n03:SVG(K(45,'still give')+`<g transform="translate(262,60)">${KID('still wave')}</g>`+LBL(292,72,'母',13,'#7a6f78')+AT(85,66,AN('tofr',ENV+AT(10,-12,HEART,.6))))+P(140,'への')+G('「母に」＋の → 母への手紙'),
+n04:SVG(ROAD(10,150)+AT(150,98,FLAG(TL))+AT(236,98,MTN,1.1)+`<g transform="translate(30,60)"><g class="mvx" style="--dx:96px;--t:3.6s">${KID()}</g></g>`+LBL(150,22,'ここからが',14,TL)+AN('beat',LBL(262,24,'大変！',15,'#e5484d')))+G('平路走完，從旗子開始「才是」難關'),
+n05:SVG(DOTPATH+`<g transform="translate(262,98)">${FLAG('#e5484d')}<text x="4" y="-27" font-size="9" font-weight="800" fill="#fff">金曜</text></g>`+`<g transform="translate(30,60)"><g class="mvx" style="--dx:150px;--t:3.6s">${KID()}</g></g>`+AT(205,30,AN('chk',OKSIGN),.7))+P(222,'までに')+G('期限「之前」完成一次就OK'),
+n06:SVG(K(30)+BUB(58,6,112,'駅まででいいよ',62)+AT(250,68,SIGN(46,'駅',16))+`<path d="M60 78 v-7 H236 v7" stroke="${TL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`+LBL(148,68,'到這裡為止就夠了',11,TL))+G('劃出「到…為止」的範圍'),
+n07:SVG(K(30,'still wave')+AT(76,98,FLAG(TL))+AT(250,98,FLAG(TL))+`<rect x="78" y="92" width="172" height="6" rx="3" fill="#c9a77a"/>`+[100,124,148,172,196,220].map((x,i)=>AN('appear',SPROUT(x),`animation-delay:${i*.25}s`)).join('')+LBL(165,30,'ここから あそこまでが',14,TL)+LBL(165,52,'私の畑',16))+G('「AからBまで」整段當成一個名詞'),
+
+/* 第02單元 */
+n08:SVG(KB(50)+ARW(92,206,62,TL)+SEN(250)+LBL(148,48,'に対して',16,TL)+LBL(148,88,'ていねいに話す',12))+G('動作、態度「朝向」對方'),
+n09:SVG(K(40,'still think')+THB(86,6,146,62,AT(122,62,MTN,.55)+AT(192,60,BOOK('#ffb3cc',40))+AT(192,50,BOOK('#a8d8ff',34))+LBL(159,24,'日本の文化',13))+AN('beat',LBL(268,72,'について',15,TL)))+G('話題的「內容」：關於什麼'),
+n10:SVG(SEN(40)+`<rect x="88" y="14" width="156" height="74" rx="6" fill="#fff" stroke="#4a3f47" stroke-width="2"/><rect x="88" y="14" width="156" height="20" rx="6" fill="${TL}"/>`+LBL(166,29,'説明会',12,'#fff')+LBL(166,54,'新しい規則に関して',13,TL)+`<path d="M108 66 H224 M108 78 H196" stroke="#c9d3df" stroke-width="4" stroke-linecap="round"/>`+K(275))+G('正式場合：有關…（說明、資料）'),
+n11:SVG(AT(60,74,KID('still'),.75)+AT(150,74,KID('still'),.75)+AT(240,74,KID('still'),.75)+AT(60,34,AN('appear',APPLE,'animation-delay:0s'),.9)+AT(150,34,AN('appear',CAKE,'animation-delay:.7s'),.9)+AT(240,34,AN('appear',BANANA,'animation-delay:1.4s'),.9))+G('人によって：每個人喜歡的都不一樣'),
+n12:SVG(K(45,'still think')+LBL(122,42,'猫にとって',15,TL)+LBL(122,64,'最高の場所',14)+AT(222,80,CAT,.8)+`<rect x="190" y="74" width="64" height="24" fill="#d9a066" stroke="#4a3f47" stroke-width="1.4"/><path d="M190 74 L180 64 M254 74 L264 64" stroke="#4a3f47" stroke-width="1.4"/>`+AT(258,28,AN('beat',HEART),1.2))+G('站在貓的角度來看…'),
+n13:SVG(AT(165,98,MTN,1.5)+`<g transform="translate(92,74) scale(.55)"><g class="climb">${KID()}</g></g>`+THERMO(268))+G('越往上爬，氣溫就越低（隨著…）'),
+n14:SVG(K(40,'still')+BAR(130,30,0)+BAR(220,70,.6)+LBL(130,90,'❄',14)+LBL(220,72,'❄❄',14)+LBL(130,58,'去年',12,'#7a6f78')+LBL(264,64,'今年',13,TL)+AN('beat',LBL(160,26,'去年に比べて',14,TL)))+G('跟去年比起來，今年雪比較多'),
+n15:SVG(`<g transform="translate(262,98)"><rect x="-24" y="-30" width="48" height="30" fill="#ffe0a3" stroke="#4a3f47" stroke-width="1.4"/><path d="M-30 -30 L0 -52 L30 -30Z" fill="#ff8f7a"/><rect x="-6" y="-16" width="12" height="16" fill="#8b6b4a"/></g>`+`<g transform="translate(60,60)"><g class="mvx" style="--dx:130px;--t:4s"><g transform="translate(-44,14) scale(.75)"><g class="bounce">${CAT}</g></g>${KID()}<g transform="translate(-22,-52)"><g class="beat">${HEART}</g></g></g></g>`)+G('家族とともに：和家人「一起」'),
+n16:SVG(K(60,'still cheer')+`<g transform="translate(130,46)"><rect x="-32" y="-13" width="64" height="24" rx="12" fill="${TL}"/><text y="4" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">留学生</text></g><path d="M98 50 L80 56" stroke="${TL}" stroke-width="2.5" stroke-linecap="round"/>`+`<g transform="translate(250,98)"><rect x="-2" y="-62" width="4" height="62" fill="#8b6b4a"/><rect x="2" y="-62" width="42" height="28" fill="#fff" stroke="#4a3f47" stroke-width="1.4"/><circle cx="23" cy="-48" r="8" fill="#e5484d"/></g>`)+P(214,'として')+G('以「留學生」的身分來日本'),
+
+/* 第03單元 */
+n17:SVG(`<path d="M150 30 Q115 22 76 30 V92 Q115 84 150 94Z M150 30 Q185 22 224 30 V92 Q185 84 150 94Z" fill="#fff" stroke="#4a3f47" stroke-width="1.8"/>`+LBL(113,54,'ノマド',15,TL)+LBL(113,76,'とは',14)+AN('appear',LBL(187,52,'決まった場所で',10)+LBL(187,68,'働かない人',11)+LBL(187,84,'のこと',11,TL),'animation-delay:.6s')+K(268,'still think'))+G('「所謂…就是…」下定義'),
+n18:SVG(K(45)+BUB(72,8,116,'結婚するとか…',80,-3,12)+K(250,'still')+AN('beat',LBL(212,42,'？',22,TL)))+G('「好像聽說…」不太確定的傳聞'),
+n19:SVG(K(45,'still think')+THB(88,8,110,50,AT(122,34,CLOCK,.9)+LBL(166,38,'何時？',13))+AN('beat',LBL(248,78,'だっけ？',22,TL)))+G('一時想不起來：「是…來著？」'),
+n20:SVG(K(40)+['休むって＝と言った','夏って＝夏は','キムタクって＝とは','行くって＝そうだ'].map((t,i)=>CHIPW(t,i*1.5,196,14)).join(''))+G('口語萬用：って可以換成好幾種說法'),
+n21:SVG(K(50,'still')+AT(84,46,AN('appear',SWEAT))+BUB(86,6,128,'だって、まずいもん',92,-3,12)+PLATE(220)+`<circle cx="210" cy="91" r="6" fill="#6fcf97"/><circle cx="222" cy="89" r="6" fill="#58b97f"/><circle cx="232" cy="92" r="5" fill="#6fcf97"/>`)+G('句首「だって」＝因為…嘛（辯解）'),
+n22:SVG(K(40)+`<g transform="translate(180,98)"><rect x="-3" y="-30" width="6" height="30" fill="#8b6b4a"/><rect x="-84" y="-90" width="168" height="62" rx="6" fill="#fff" stroke="#4a3f47" stroke-width="2"/></g>`+LBL(180,24,'お知らせ',11,'#7a6f78')+LBL(180,46,'会議は3階会議室',14)+AN('beat',LBL(180,64,'にて 行います',14,TL)))+G('公告、通知裡的「で」→ にて'),
+n23:SVG(K(35)+STEP(1,100,0)+STEP(2,150,.6)+STEP(3,200,1.2)+`<g transform="translate(258,98)">${FLAG(TL)}</g>`+LBL(272,52,'大学',12,TL)+LBL(150,96,'日本語能力が必要',11,TL))+P(150,'には')+G('「要做到…的話」需要什麼'),
+n24:SVG(K(45,'still think')+BUB(76,6,96,'晴れるかな',82)+AN('swapA',AT(238,48,GCLOUD,1.1))+AN('swapB',AT(238,48,SUN,1.5)))+G('自言自語：「…呢？」'),
+n25:SVG(`<g transform="translate(60,60)">${KID('still')}${RIB}</g>`+`<rect x="172" y="14" width="96" height="72" rx="4" fill="#cfe3f5" stroke="#4a3f47" stroke-width="2"/>`+RAIN(182,8,11,20,.15)+`<line x1="220" y1="14" x2="220" y2="86" stroke="#4a3f47" stroke-width="2"/><line x1="172" y1="50" x2="268" y2="50" stroke="#4a3f47" stroke-width="2"/>`+BUB(84,8,86,'やまないかしら',88,-3,11))+G('女性語氣的「…かな」'),
+
+/* 第04單元 */
+n26:SVG(BX(14,30,150,36,...MTL)+LBL(89,54,'日本語を勉強する',13)+AN('appear',BX(168,30,30,36,TL,TL)+LBL(183,54,'の',16,'#fff'),'animation-delay:.4s')+AN('appear',LBL(218,55,'は',18,TL)+LBL(262,55,'楽しい',14),'animation-delay:1s')+`<path d="M14 74 v6 H198 v-6" stroke="${TL}" stroke-width="2" fill="none" stroke-linecap="round"/>`+LBL(106,96,'一整句 → 一個名詞',11,TL))+G('句子＋の＝變名詞，再拿來當主題'),
+n27:SVG(`<g transform="translate(272,98)">${FLAG('#e5484d')}</g>`+`<g transform="translate(24,68) scale(.75)"><g class="mvx" style="--dx:280px;--t:2.2s">${KID()}<path d="M-30 0 H-48 M-28 12 H-52 M-30 24 H-46" stroke="#9ab" stroke-width="2.5" stroke-linecap="round"/></g></g>`+LBL(110,22,'走るのが',16)+AN('beat',LBL(178,22,'速い！',18,TL)))+G('動作變「〜のが」，再接 速い・好き・上手'),
+n28:SVG(K(50,'still')+AT(220,74,SLEEPCAT,'1,.85')+ZZZ(244,46)+`<path class="dash" d="M72 46 Q140 34 192 66" stroke="${TL}" stroke-width="2.5" stroke-dasharray="6 6" fill="none" stroke-linecap="round"/>`+LBL(140,22,'猫が寝ているのを',13)+LBL(140,96,'見た',15,TL))+G('看到／等待／忘記的「那件事」→〜のを'),
+n29:SVG(K(40,'still write')+`<g transform="translate(100,84)"><rect x="-16" y="-24" width="32" height="40" rx="3" fill="#fff" stroke="#4a3f47" stroke-width="1.4"/><path d="M-10 -14 H10 M-10 -6 H10 M-10 2 H6" stroke="#9aa" stroke-width="2" stroke-linecap="round"/></g>`+AT(222,52,CLOCK,1.6)+LBL(222,98,'3時間',14,TL)+LBL(150,22,'書くのに',16,TL))+G('「做…這件事」花多少時間／需要什麼'),
+n30:SVG(AT(62,10,GCLOUD,.9)+RAIN(50,4,9,22,.25)+K(62)+ARW(108,166,62,TL)+LBL(137,50,'ので',16,TL)+AT(228,82,AN('bounce',TAXI),.85))+G('因為下雨，所以搭計程車')
+};
+
+/* ===== 資料 ===== */
+const UNITS=[
+{name:"第01單元　助詞並用",cards:[
+{no:"01",t:"〜格助詞＋は",scene:"n01",
+ form:"名詞 ＋ に／で／と／から／へ／まで ＋ は<br>※ が・を ＋ は → 只留下は（×をは）",
+ explain:"把「は」黏在格助詞後面，等於說「<b>說到在…／跟…的話</b>」，把那一整塊變成話題。<br>常見兩種作用：① 當<b>話題</b>：東京には…（說到在東京）② 做<b>對比</b>：AとはOK，Bとは還沒。<br>格助詞本來的意思（地點、對象、起點）不會消失，只是多了「話題／對比」的味道。",
+ ex:[
+ {jp:"東京には友達がたくさんいます。",kana:"とうきょうにはともだちがたくさんいます。",zh:"在東京有很多朋友。",why:"に＝存在的地點，加は變成「說到東京的話」。"},
+ {jp:"図書館では静かにしてください。",kana:"としょかんではしずかにしてください。",zh:"在圖書館裡請保持安靜。",why:"で＝動作場所，加は把「在圖書館」拉出來當話題。"},
+ {jp:"田中さんとは話しましたが、山田さんとはまだ話していません。",kana:"たなかさんとははなしましたが、やまださんとはまだはなしていません。",zh:"跟田中先生談過了，但還沒跟山田先生談。",why:"兩個「とは」放在一起＝對比。"}],
+ cmp:"💡 が・を 遇到は 要拿掉：×本をは読みました → 本は読みました。に・で・と・から・へ・まで 則保留。"},
+{no:"02",t:"〜格助詞＋も",scene:"n02",
+ form:"名詞 ＋ に／で／と／から／へ ＋ も<br>※ が・を ＋ も → 只留下も（×をも）",
+ explain:"在格助詞後面加「も」＝「<b>…也</b>」。<br>前面已經有一個情況，再補上「這個地點／對象／起點也一樣」。<br>格助詞照留，只是多了「也」的意思。",
+ ex:[
+ {jp:"この店は日曜日にも開いています。",kana:"このみせはにちようびにもあいています。",zh:"這家店星期天也有開。",why:"時間點に＋も＝星期天「也」。"},
+ {jp:"日本でもこの映画は人気があります。",kana:"にほんでもこのえいがはにんきがあります。",zh:"這部電影在日本也很受歡迎。",why:"這裡是「で＋も」（在日本也），不是「即使」的でも。"},
+ {jp:"弟からも手紙が来ました。",kana:"おとうとからもてがみがきました。",zh:"弟弟也寄信來了。",why:"起點から＋も＝從弟弟那邊「也」來了。"}],
+ cmp:"💡 看到「でも」先分辨：名詞＋で＋も（在…也）vs 名詞＋でも（就算是…也／…之類的）。"},
+{no:"03",t:"〜格助詞＋の",scene:"n03",
+ form:"名詞 ＋ へ／から／で／と／まで ＋ の ＋ 名詞<br>※ に → 改成「への」（×にの）",
+ explain:"格助詞後面接「の」，就能拿來<b>修飾後面的名詞</b>。<br>例如「母に手紙を書く」→「<b>母への</b>手紙」、「友達から手紙が来た」→「友達<b>からの</b>手紙」。<br>注意：に 不能直接接の，要換成「への」；が・を 也不能接の。",
+ ex:[
+ {jp:"友達からの手紙を読みました。",kana:"ともだちからのてがみをよみました。",zh:"讀了朋友寄來的信。",why:"から＋の 修飾「手紙」＝來自朋友的信。"},
+ {jp:"先生との約束を忘れてしまいました。",kana:"せんせいとのやくそくをわすれてしまいました。",zh:"不小心忘了跟老師的約定。",why:"と＋の＝和老師之間的約定。"},
+ {jp:"東京での生活は楽しいです。",kana:"とうきょうでのせいかつはたのしいです。",zh:"在東京的生活很愉快。",why:"で＋の＝在東京（這個場所）的生活。"}],
+ cmp:"💡 ×母にの手紙 → ○母への手紙；×本をの話 → ○本の話。"},
+{no:"04",t:"〜から＋が〜（形容詞）",scene:"n04",
+ form:"名詞（これ／ここ／〜） ＋ から ＋ が ＋ 形容詞／名詞だ",
+ explain:"「から」表示起點，後面加「が」，把「<b>從…開始的那一段</b>」整塊當成主語。<br>語感是：前面還好，<b>從這裡開始才是重點</b>（才難、才好看、才是正式上場）。<br>後面常接 難しい・大変だ・面白い・本番だ。",
+ ex:[
+ {jp:"日本語の勉強はN3からが難しいです。",kana:"にほんごのべんきょうはエヌさんからがむずかしいです。",zh:"日文學習從N3開始才難。",why:"「從N3開始的部分」整塊當主語，接難しい。"},
+ {jp:"この映画は後半からが面白いです。",kana:"このえいがはこうはんからがおもしろいです。",zh:"這部電影從後半段開始才精彩。",why:"前半普通，強調後半那一段。"},
+ {jp:"試合はこれからが本番です。",kana:"しあいはこれからがほんばんです。",zh:"比賽接下來才是真正的較量。",why:"「これからが」＝從現在開始這段才是真的。"}],
+ cmp:"💡 これから難しくなる＝說「會變難」；これからが難しい＝強調「從這裡開始這段」才是難的部分。"},
+{no:"05",t:"〜まで＋に",scene:"n05",
+ form:"名詞（時間）／動詞辞書形 ＋ までに（は）",
+ explain:"「までに」＝<b>期限</b>：在那個時間點「以前」完成一次就好。<br>動詞也能接：暗くなるまでに（天黑以前）。<br>加「は」變「までには」，語氣更強調「至少在那之前」。",
+ ex:[
+ {jp:"レポートは金曜日までに出してください。",kana:"レポートはきんようびまでにだしてください。",zh:"報告請在星期五以前交。",why:"星期五是期限，之前交一次就OK。"},
+ {jp:"暗くなるまでに帰ってきなさい。",kana:"くらくなるまでにかえってきなさい。",zh:"天黑以前要回來。",why:"動詞辞書形＋までに＝在…發生之前。"},
+ {jp:"30歳までには結婚したいです。",kana:"さんじゅっさいまでにはけっこんしたいです。",zh:"想在30歲以前結婚。",why:"までには＝至少在那之前。"}],
+ cmp:"💡 5時まで働く＝一直做到5點（持續）；5時までに帰る＝5點前回來一次就好（期限）。"},
+{no:"06",t:"〜まで＋で",scene:"n06",
+ form:"名詞 ＋ までで（終わる／いい／一番〜）",
+ explain:"「まで」劃出<b>範圍的終點</b>，再加「で」表示「<b>以這個範圍為限</b>」。<br>常見三種：① 〜までで終わり（到…就結束）② 〜まででいい（到…就夠了）③ これまでで一番〜（到目前為止最…）。",
+ ex:[
+ {jp:"今日はここまでで終わりにしましょう。",kana:"きょうはここまででおわりにしましょう。",zh:"今天就到這裡結束吧。",why:"範圍到「這裡」為止就收工。"},
+ {jp:"駅まででいいですよ。",kana:"えきまででいいですよ。",zh:"送到車站就好了喔。",why:"範圍到車站，就夠了。"},
+ {jp:"これまでで一番おいしいラーメンです。",kana:"これまででいちばんおいしいラーメンです。",zh:"這是到目前為止最好吃的拉麵。",why:"在「到現在為止」這個範圍裡最好吃。"}],
+ cmp:"💡 までに＝期限（之前完成）；までで＝範圍（到…為止就結束／就夠了）。"},
+{no:"07",t:"〜から〜までが／を",scene:"n07",
+ form:"名詞A ＋ から ＋ 名詞B ＋ まで ＋ が／を／は／の",
+ explain:"把「<b>從A到B</b>」整段看成一個名詞，後面再接助詞：<br>接「が」當主語、接「を」當受詞、接「の」修飾名詞。<br>想成用框框把一段範圍框起來。",
+ ex:[
+ {jp:"1ページから10ページまでを読んでください。",kana:"いちページからじゅっページまでをよんでください。",zh:"請讀第1頁到第10頁。",why:"整段範圍當受詞，接を。"},
+ {jp:"月曜日から金曜日までが授業です。",kana:"げつようびからきんようびまでがじゅぎょうです。",zh:"星期一到星期五是上課日。",why:"整段當主語，接が。"},
+ {jp:"ここからあそこまでが私の畑です。",kana:"ここからあそこまでがわたしのはたけです。",zh:"從這裡到那裡是我的田。",why:"指出範圍＝主角，用が。"}],
+ cmp:"💡 也可接の：9時から5時までの仕事（9點到5點的工作）。"}
+]},
+{name:"第02單元　複合助詞",cards:[
+{no:"08",t:"〜に対して",scene:"n08",
+ form:"名詞 ＋ に対して（は／も）<br>名詞 ＋ に対する ＋ 名詞<br>普通形（な形・名詞＋な）＋ のに対して（對比）",
+ explain:"① 動作、態度<b>朝向</b>某對象：「對…」——先生に対して失礼だ。<br>② <b>對比</b>兩件事：「相對於…」——兄は〜のに対して、弟は〜。<br>修飾名詞時用「に対する」。",
+ ex:[
+ {jp:"先生に対して失礼なことを言ってはいけません。",kana:"せんせいにたいしてしつれいなことをいってはいけません。",zh:"不可以對老師說失禮的話。",why:"態度朝向「老師」。"},
+ {jp:"兄が静かなのに対して、弟はにぎやかです。",kana:"あにがしずかなのにたいして、おとうとはにぎやかです。",zh:"哥哥很安靜，相對地弟弟很熱鬧。",why:"のに対して＝兩邊對比。"},
+ {jp:"彼の質問に対する答えが分かりません。",kana:"かれのしつもんにたいするこたえがわかりません。",zh:"不知道針對他那個問題的答案。",why:"に対する＋名詞（答え）。"}],
+ cmp:"💡 に対して＝「朝向」對方的動作或態度；について＝話題的「內容」。"},
+{no:"09",t:"〜について",scene:"n09",
+ form:"名詞 ＋ について（は／も）<br>名詞 ＋ についての ＋ 名詞",
+ explain:"「<b>關於…</b>」：說明、討論、調查、思考的<b>內容</b>是什麼。<br>後面常接 話す・調べる・考える・書く・知っている。<br>修飾名詞時用「についての」。",
+ ex:[
+ {jp:"日本の文化について調べています。",kana:"にほんのぶんかについてしらべています。",zh:"正在調查日本文化。",why:"調查的內容＝日本文化。"},
+ {jp:"将来について両親と話しました。",kana:"しょうらいについてりょうしんとはなしました。",zh:"和父母談了將來的事。",why:"談話的主題是「將來」。"},
+ {jp:"環境問題についての本を読みました。",kana:"かんきょうもんだいについてのほんをよみました。",zh:"讀了一本關於環境問題的書。",why:"についての＋名詞（本）。"}],
+ cmp:"💡 について＝日常最常用的「關於」；に関して 意思相近但比較正式。"},
+{no:"10",t:"〜に関して",scene:"n10",
+ form:"名詞 ＋ に関して（は／も）<br>名詞 ＋ に関する ＋ 名詞",
+ explain:"意思接近「について」：「<b>有關…</b>」。<br>但比較<b>正式、書面</b>，常出現在說明會、新聞、公告、論文。<br>範圍也稍寬：跟那件事「相關」的都算。",
+ ex:[
+ {jp:"この件に関して、何か質問はありますか。",kana:"このけんにかんして、なにかしつもんはありますか。",zh:"關於這件事，有什麼問題嗎？",why:"會議、說明場合的正式說法。"},
+ {jp:"事故に関する情報を集めています。",kana:"じこにかんするじょうほうをあつめています。",zh:"正在蒐集有關事故的資訊。",why:"に関する＋名詞（情報）。"},
+ {jp:"新しい規則に関して説明します。",kana:"あたらしいきそくにかんしてせつめいします。",zh:"針對新規定進行說明。",why:"正式說明的開場。"}],
+ cmp:"💡 聊天說「について」就好；寫報告、聽公告會看到「に関して／に関する」。"},
+{no:"11",t:"〜によって",scene:"n11",
+ form:"名詞 ＋ によって（は）<br>名詞 ＋ による ＋ 名詞",
+ explain:"四個常見用法：<br>① <b>因…而不同</b>：人によって違う<br>② <b>原因</b>：台風によって電車が止まった<br>③ <b>手段</b>：話し合いによって決める<br>④ 被動句的<b>作者</b>：ピカソによって描かれた",
+ ex:[
+ {jp:"人によって考え方が違います。",kana:"ひとによってかんがえかたがちがいます。",zh:"想法因人而異。",why:"によって＋違う＝隨…而不同。"},
+ {jp:"台風によって電車が止まりました。",kana:"たいふうによってでんしゃがとまりました。",zh:"因為颱風，電車停駛了。",why:"原因，比「で」正式。"},
+ {jp:"この絵はピカソによって描かれました。",kana:"このえはピカソによってかかれました。",zh:"這幅畫是由畢卡索畫的。",why:"作品、建築等被動句的作者用によって。"}],
+ cmp:"💡 「による」修飾名詞：地震による被害（地震造成的損害）。"},
+{no:"12",t:"〜にとって",scene:"n12",
+ form:"名詞 ＋ にとって（は／も）<br>名詞 ＋ にとっての ＋ 名詞",
+ explain:"「<b>對…來說</b>」：從某人的<b>立場、角度</b>來評價。<br>後面接評價的話：大切だ・難しい・ありがたい・問題だ。<br>不接動作（×私にとって話す）。",
+ ex:[
+ {jp:"私にとって、家族が一番大切です。",kana:"わたしにとって、かぞくがいちばんたいせつです。",zh:"對我來說，家人最重要。",why:"從「我」的角度評價。"},
+ {jp:"この問題は子どもにとっては難しすぎます。",kana:"このもんだいはこどもにとってはむずかしすぎます。",zh:"這個問題對小孩來說太難了。",why:"にとっては＝加強對比。"},
+ {jp:"猫にとって、ここは一番安心できる場所です。",kana:"ねこにとって、ここはいちばんあんしんできるばしょです。",zh:"對貓來說，這裡是最能安心的地方。",why:"站在貓的立場來看。"}],
+ cmp:"💡 にとって＋評價（大切・難しい）；に対して＋動作或態度（言う・親切だ）。"},
+{no:"13",t:"〜に従って",scene:"n13",
+ form:"名詞 ＋ に従って（遵照）<br>動詞辞書形／名詞 ＋ に従って（隨著）",
+ explain:"① <b>照著…做</b>：指示・規則・説明書に従って。<br>② <b>隨著…</b>：一邊變化，另一邊也跟著變——上に行くに従って寒くなる。",
+ ex:[
+ {jp:"係員の指示に従って避難してください。",kana:"かかりいんのしじにしたがってひなんしてください。",zh:"請按照工作人員的指示避難。",why:"遵照指示。"},
+ {jp:"上に行くに従って、気温が下がります。",kana:"うえにいくにしたがって、きおんがさがります。",zh:"越往上走，氣溫越低。",why:"一邊變（往上），另一邊也變（變冷）。"},
+ {jp:"説明書に従って組み立てました。",kana:"せつめいしょにしたがってくみたてました。",zh:"照著說明書組裝好了。",why:"遵照說明書。"}],
+ cmp:"💡「隨著」的意思也可以用「につれて」；但「遵照指示」只能用「に従って」。"},
+{no:"14",t:"〜に比べて／と比べて",scene:"n14",
+ form:"名詞 ＋ に比べて／と比べて（は）<br>動詞辞書形 ＋ のに比べて",
+ explain:"「<b>跟…比起來</b>」：拿A當基準，說B比較怎樣。<br>「に比べて」「と比べて」意思幾乎一樣，可以互換。",
+ ex:[
+ {jp:"去年に比べて、今年は雪が多いです。",kana:"きょねんにくらべて、ことしはゆきがおおいです。",zh:"跟去年比起來，今年雪比較多。",why:"基準＝去年。"},
+ {jp:"兄と比べて、弟は背が高いです。",kana:"あにとくらべて、おとうとはせがたかいです。",zh:"跟哥哥比起來，弟弟比較高。",why:"と比べて 也可以。"},
+ {jp:"前に比べて、日本語が上手になりましたね。",kana:"まえにくらべて、にほんごがじょうずになりましたね。",zh:"跟以前比，日文變厲害了呢。",why:"跟過去的自己比。"}],
+ cmp:"💡 N4 的「AよりBのほうが〜」也是比較；に比べて 比較正式，句子比較長時好用。"},
+{no:"15",t:"〜とともに",scene:"n15",
+ form:"名詞 ＋ とともに（一起）<br>名詞／動詞辞書形 ＋ とともに（隨著／同時）",
+ explain:"① <b>和…一起</b>：家族とともに（≈と一緒に，但較正式）。<br>② <b>隨著…</b>：年をとるとともに。<br>③ <b>…的同時</b>：卒業するとともに帰国する。<br>多用在書面、演講、新聞。",
+ ex:[
+ {jp:"家族とともに日本へ引っ越しました。",kana:"かぞくとともににほんへひっこしました。",zh:"和家人一起搬到了日本。",why:"＝と一緒に，書面感。"},
+ {jp:"年をとるとともに、体力が落ちてきます。",kana:"としをとるとともに、たいりょくがおちてきます。",zh:"隨著年紀增長，體力會下降。",why:"一邊變化，一邊也跟著變。"},
+ {jp:"卒業するとともに、国へ帰ります。",kana:"そつぎょうするとともに、くにへかえります。",zh:"畢業的同時就回國。",why:"兩件事同時發生。"}],
+ cmp:"💡 口語說「と一緒に」；看到「とともに」多半是文章或正式場合。"},
+{no:"16",t:"〜として",scene:"n16",
+ form:"名詞 ＋ として（は／も）<br>名詞 ＋ としての ＋ 名詞",
+ explain:"「<b>作為…／以…的身分</b>」：說明用什麼<b>身分、資格、名目</b>去做事。<br>として＋は：「以…來說」（としては珍しい）。",
+ ex:[
+ {jp:"留学生として日本に来ました。",kana:"りゅうがくせいとしてにほんにきました。",zh:"以留學生的身分來到日本。",why:"身分＝留學生。"},
+ {jp:"趣味として写真を撮っています。",kana:"しゅみとしてしゃしんをとっています。",zh:"把拍照當作興趣。",why:"名目＝興趣。"},
+ {jp:"親として、子どもを守りたいです。",kana:"おやとして、こどもをまもりたいです。",zh:"身為父母，想保護孩子。",why:"資格＝父母。"}],
+ cmp:"💡 にとって＝從誰的角度看；として＝以什麼身分去做。"}
+]},
+{name:"第03單元　其他助詞",cards:[
+{no:"17",t:"〜とは",scene:"n17",
+ form:"名詞 ＋ とは 〜（のこと／という意味）だ（定義）<br>普通形 ＋ とは（驚訝）",
+ explain:"① <b>下定義</b>：「所謂…就是…」，常跟「〜のことだ」「〜という意味だ」配。<br>② <b>驚訝</b>：「沒想到竟然…」，常跟 まさか 一起用。",
+ ex:[
+ {jp:"「ノマド」とは、決まった場所で働かない人のことです。",kana:"「ノマド」とは、きまったばしょではたらかないひとのことです。",zh:"所謂「Nomad」，是指不在固定地點工作的人。",why:"とは〜のことだ＝定義。"},
+ {jp:"「JR」とは何の略ですか。",kana:"「ジェイアール」とはなんのりゃくですか。",zh:"「JR」是什麼的縮寫？",why:"問定義、意思。"},
+ {jp:"まさか彼が優勝するとは思わなかった。",kana:"まさかかれがゆうしょうするとはおもわなかった。",zh:"萬萬沒想到他竟然會拿冠軍。",why:"驚訝的とは。"}],
+ cmp:"💡 定義的「とは」口語常變成「って」：ノマドって何？"},
+{no:"18",t:"〜とか",scene:"n18",
+ form:"名詞／普通形 ＋ とか、〜とか（舉例）<br>普通形 ＋ とか（傳聞）",
+ explain:"① <b>舉例</b>（N4學過）：…啦、…之類的；N3會連<b>動詞</b>一起舉例。<br>② <b>不確定的傳聞</b>：「好像聽說…」，比「そうだ」更模糊、更口語。<br>③ 引用時帶點模糊：「早く寝なさい<b>とか</b>言われた」。",
+ ex:[
+ {jp:"休みの日は映画を見るとか、買い物するとかしています。",kana:"やすみのひはえいがをみるとか、かいものするとかしています。",zh:"假日會看看電影、買買東西之類的。",why:"動詞也能用とか舉例。"},
+ {jp:"田中さんは来月結婚するとか。",kana:"たなかさんはらいげつけっこんするとか。",zh:"聽說田中下個月要結婚的樣子。",why:"句尾的とか＝不太確定的傳聞。"},
+ {jp:"母に早く寝なさいとか言われました。",kana:"ははにはやくねなさいとかいわれました。",zh:"被媽媽說了「早點睡」之類的話。",why:"模糊地引用。"}],
+ cmp:"💡 傳聞：〜そうだ（有明確來源）＞〜とか（好像聽說，模糊）。"},
+{no:"19",t:"〜っけ",scene:"n19",
+ form:"普通形（〜だ／〜た）＋ っけ<br>丁寧：〜でしたっけ／〜ましたっけ",
+ explain:"<b>記不太清楚</b>，向對方或自己確認：「<b>是…來著？</b>」。<br>名詞・な形用「だっけ」，過去用「たっけ」。<br>只用在口語。",
+ ex:[
+ {jp:"会議は何時からだっけ？",kana:"かいぎはなんじからだっけ？",zh:"會議是幾點開始來著？",why:"忘了，想確認。"},
+ {jp:"あの人、お名前は何でしたっけ？",kana:"あのひと、おなまえはなんでしたっけ？",zh:"那位叫什麼名字來著？",why:"丁寧形「でしたっけ」。"},
+ {jp:"あれ、昨日薬飲んだっけ？",kana:"あれ、きのうくすりのんだっけ？",zh:"咦，我昨天有吃藥嗎？",why:"自言自語的確認。"}],
+ cmp:"💡 っけ＝「我應該知道但忘了」；單純不知道的問題就用「か」。"},
+{no:"20",t:"〜って",scene:"n20",
+ form:"引用：普通形 ＋ って（＝と）<br>話題：名詞 ＋ って（＝は／とは）<br>傳聞：普通形 ＋ って（＝そうだ）",
+ explain:"口語的萬用字，看位置判斷：<br>① ＝<b>と</b>：「休むって言ってた」<br>② ＝<b>は／とは</b>：「日本の夏って暑いね」「キムタクって誰？」<br>③ 句尾＝<b>聽說</b>：「田中さん、今日休むって」",
+ ex:[
+ {jp:"田中さん、今日休むって。",kana:"たなかさん、きょうやすむって。",zh:"聽說田中今天請假。",why:"句尾って＝傳聞。"},
+ {jp:"日本の夏って本当に暑いね。",kana:"にほんのなつってほんとうにあついね。",zh:"日本的夏天真的好熱喔。",why:"って＝は（話題）。"},
+ {jp:"「キムタク」って誰？",kana:"「キムタク」ってだれ？",zh:"「KIMUTAKU」是誰啊？",why:"って＝とは（問定義）。"}],
+ cmp:"💡 って 只用在口語；寫文章要換回 と／は／そうだ。"},
+{no:"21",t:"〜だって",scene:"n21",
+ form:"名詞 ＋ だって（＝でも：連…也）<br>句首：だって〜（もの／もん）（辯解理由）<br>普通形 ＋ だって（傳聞）",
+ explain:"① 名詞後：「<b>連…都／…也</b>」＝でも。<br>② 句首：「<b>因為…嘛</b>」，替自己辯解，常跟「もん」一起，有點撒嬌。<br>③ 句尾：「聽說…」＝だそうだ（って的「だ」版）。",
+ ex:[
+ {jp:"そんなこと、子どもだって知っています。",kana:"そんなこと、こどもだってしっています。",zh:"那種事連小孩都知道。",why:"だって＝でも（連…都）。"},
+ {jp:"「どうして食べないの？」「だって、まずいんだもん。」",kana:"「どうしてたべないの？」「だって、まずいんだもん。」",zh:"「為什麼不吃？」「因為很難吃嘛。」",why:"句首だって＝辯解理由。"},
+ {jp:"山田さん、明日は休みだって。",kana:"やまださん、あしたはやすみだって。",zh:"聽說山田明天休假。",why:"句尾＝傳聞。"}],
+ cmp:"💡 「だって〜もん」是小孩、熟人間的撒嬌語氣，對上司不要用。"},
+{no:"22",t:"〜にて",scene:"n22",
+ form:"名詞 ＋ にて（＝で）",
+ explain:"「にて」就是「<b>で</b>」的<b>書面、正式版</b>。<br>表示場所、時間點、方法都可以。<br>常見於公告、通知、廣播、Email。",
+ ex:[
+ {jp:"会議は3階の会議室にて行います。",kana:"かいぎはさんがいのかいぎしつにておこないます。",zh:"會議將在3樓會議室舉行。",why:"場所で → にて。"},
+ {jp:"本日の営業は午後8時にて終了いたします。",kana:"ほんじつのえいぎょうはごごはちじにてしゅうりょういたします。",zh:"本日營業至晚上8點結束。",why:"時間點で → にて（店內廣播）。"},
+ {jp:"詳しくはメールにてお知らせします。",kana:"くわしくはメールにておしらせします。",zh:"詳情將以電子郵件通知。",why:"方法で → にて。"}],
+ cmp:"💡 日常說話用「で」就好，「にて」聽起來像公告。"},
+{no:"23",t:"〜には",scene:"n23",
+ form:"動詞辞書形 ＋ には（目的）<br>名詞 ＋ には（評價的基準）",
+ explain:"① <b>目的</b>：「<b>要做到…的話</b>」，後面接 必要だ・〜なければならない・便利だ・いい。<br>② <b>對…來說</b>（評價基準）：私には大きすぎる。",
+ ex:[
+ {jp:"日本の大学に入るには、日本語能力が必要です。",kana:"にほんのだいがくにはいるには、にほんごのうりょくがひつようです。",zh:"要進日本的大學，需要日語能力。",why:"目的＋必要だ。"},
+ {jp:"駅に行くには、このバスが便利です。",kana:"えきにいくには、このバスがべんりです。",zh:"要去車站的話，搭這班公車很方便。",why:"目的＋便利だ。"},
+ {jp:"この服は私には大きすぎます。",kana:"このふくはわたしにはおおきすぎます。",zh:"這件衣服對我來說太大了。",why:"評價的基準＝我。"}],
+ cmp:"💡 動詞＋には（為了…）≈ ために は；後面通常是「需要什麼／怎樣比較好」，不接過去式的具體動作。"},
+{no:"24",t:"〜かな",scene:"n24",
+ form:"普通形（な形・名詞 可省だ）＋ かな<br>〜ないかな（希望）",
+ explain:"<b>自言自語的疑問</b>：「…呢？／…吧？」，男女都能用。<br>「〜ないかな」＝<b>希望</b>某事發生：「怎麼還不…（好希望快點）」。<br>對別人說時語氣比較軟。",
+ ex:[
+ {jp:"明日、晴れるかな。",kana:"あした、はれるかな。",zh:"明天會不會放晴呢？",why:"自言自語的疑問。"},
+ {jp:"このケーキ、おいしいかな。",kana:"このケーキ、おいしいかな。",zh:"這個蛋糕好吃嗎？",why:"不確定、自問。"},
+ {jp:"早く夏休みにならないかな。",kana:"はやくなつやすみにならないかな。",zh:"暑假怎麼還不快點來呢。",why:"ないかな＝希望。"}],
+ cmp:"💡 かな＝男女都用；かしら＝女性用語，比較老派。"},
+{no:"25",t:"〜かしら",scene:"n25",
+ form:"普通形（な形・名詞 可省だ）＋ かしら<br>〜ないかしら（希望）",
+ explain:"意思和「かな」一樣（<b>…呢？</b>），但是<b>女性用語</b>。<br>現在年輕人較少用，在戲劇、動畫的媽媽、貴婦角色常聽到。<br>「〜ないかしら」也是希望。",
+ ex:[
+ {jp:"田中さん、もう来たかしら。",kana:"たなかさん、もうきたかしら。",zh:"田中先生已經來了嗎？",why:"女性的自言自語。"},
+ {jp:"窓を開けてもいいかしら。",kana:"まどをあけてもいいかしら。",zh:"可以開個窗嗎？",why:"婉轉地詢問。"},
+ {jp:"雨、早くやまないかしら。",kana:"あめ、はやくやまないかしら。",zh:"雨怎麼還不快點停呢。",why:"ないかしら＝希望。"}],
+ cmp:"💡 考試只要認得：かしら≒かな（女性語氣）。"}
+]},
+{name:"第04單元　名詞子句",cards:[
+{no:"26",t:"〜のは",scene:"n26",
+ form:"普通形（な形・名詞 ＋ な）＋ のは<br>〜のは 〜だ（強調句）",
+ explain:"在句子後面加「の」，整句就<b>變成名詞</b>，再用「は」當主題。<br>「〜のは〜だ」可以把<b>想強調的資訊挪到句尾</b>：<br>大阪で生まれた → 生まれた<b>のは</b>大阪だ。",
+ ex:[
+ {jp:"日本語を勉強するのは楽しいです。",kana:"にほんごをべんきょうするのはたのしいです。",zh:"學日文很快樂。",why:"「學日文」這件事當主題。"},
+ {jp:"私が生まれたのは大阪です。",kana:"わたしがうまれたのはおおさかです。",zh:"我出生的地方是大阪。",why:"強調句：重點放句尾。"},
+ {jp:"昨日来なかったのは、熱があったからです。",kana:"きのうこなかったのは、ねつがあったからです。",zh:"昨天沒來，是因為發燒了。",why:"〜のは〜からだ＝說明原因。"}],
+ cmp:"💡 名詞・な形要加「な」：静かなのは、学生なのは。"},
+{no:"27",t:"〜のが",scene:"n27",
+ form:"普通形（な形・名詞 ＋ な）＋ のが ＋ 好き／上手／得意／速い／見える／聞こえる",
+ explain:"把動作變成名詞，當「<b>が</b>」的主語或對象。<br>常接：好き・嫌い・上手・下手・得意・速い・遅い。<br>也用在感官：見える・聞こえる（看得到／聽得到某件事正在發生）。",
+ ex:[
+ {jp:"私は料理を作るのが好きです。",kana:"わたしはりょうりをつくるのがすきです。",zh:"我喜歡做菜。",why:"好き的對象用が。"},
+ {jp:"彼は走るのが速いです。",kana:"かれははしるのがはやいです。",zh:"他跑得很快。",why:"「跑」這件事＝快。"},
+ {jp:"子どもたちが遊んでいるのが見えます。",kana:"こどもたちがあそんでいるのがみえます。",zh:"看得到孩子們在玩。",why:"見える＋のが。"}],
+ cmp:"💡 好き・上手 等 → 〜のが；見る・待つ 等他動詞 → 〜のを（下一張）。"},
+{no:"28",t:"〜のを",scene:"n28",
+ form:"普通形（な形・名詞 ＋ な）＋ のを ＋ 見る／聞く／待つ／忘れる／手伝う／やめる",
+ explain:"把一件事變成名詞，當<b>受詞（を）</b>。<br>常接：見る・聞く・待つ・忘れる・手伝う・やめる。<br>看到、聽到「正在發生的事」時用「の」，不用「こと」。",
+ ex:[
+ {jp:"宿題を出すのを忘れました。",kana:"しゅくだいをだすのをわすれました。",zh:"忘了交作業。",why:"忘れる的受詞。"},
+ {jp:"友達が来るのを待っています。",kana:"ともだちがくるのをまっています。",zh:"正在等朋友來。",why:"待つ＋のを。"},
+ {jp:"猫が寝ているのを見ました。",kana:"ねこがねているのをみました。",zh:"看到貓在睡覺。",why:"看到的情景→只能用の。"}],
+ cmp:"💡 ×寝ていることを見た → ○寝ているのを見た（感官動詞用の）。"},
+{no:"29",t:"〜のに（用途）",scene:"n29",
+ form:"動詞辞書形 ＋ のに ＋ 使う／便利だ／必要だ／いい／（時間・お金が）かかる<br>名詞 ＋ に",
+ explain:"表示<b>用途、目的</b>：「做…這件事（需要／方便／花了…）」。<br>後面固定接：使う・役に立つ・便利だ・必要だ・かかる。<br>名詞直接加「に」：料理に使う。",
+ ex:[
+ {jp:"このはさみは紙を切るのに使います。",kana:"このはさみはかみをきるのにつかいます。",zh:"這把剪刀是用來剪紙的。",why:"用途＋使う。"},
+ {jp:"家を買うのにお金がたくさん必要です。",kana:"いえをかうのにおかねがたくさんひつようです。",zh:"買房子需要很多錢。",why:"目的＋必要だ。"},
+ {jp:"レポートを書くのに3時間かかりました。",kana:"レポートをかくのにさんじかんかかりました。",zh:"寫報告花了3小時。",why:"目的＋かかる。"}],
+ cmp:"💡 和逆接「のに（明明…卻）」長得一樣：後面接 使う・必要・かかる 就是用途。"},
+{no:"30",t:"〜ので",scene:"n30",
+ form:"普通形（な形・名詞 ＋ な）＋ ので<br>丁寧：〜ますので／〜ですので",
+ explain:"「<b>因為…所以…</b>」：說明比較<b>客觀</b>的原因。<br>聽起來比「から」客氣、柔和，<b>請假、道歉、請求</b>常用。<br>名詞・な形要加「な」：休みなので。",
+ ex:[
+ {jp:"雨が降っているので、タクシーで行きます。",kana:"あめがふっているので、タクシーでいきます。",zh:"因為在下雨，所以搭計程車去。",why:"客觀的原因。"},
+ {jp:"明日は休みなので、ゆっくり寝たいです。",kana:"あしたはやすみなので、ゆっくりねたいです。",zh:"明天放假，所以想好好睡一覺。",why:"名詞＋なので。"},
+ {jp:"用事がありますので、お先に失礼します。",kana:"ようじがありますので、おさきにしつれいします。",zh:"因為有事，我先告辭了。",why:"丁寧形＋ので，有禮貌。"}],
+ cmp:"💡 から＝主觀、可接命令；ので＝客觀、客氣。對上司說理由用ので比較好。"}
+]}
+];
+
+/* ===== 畫面 ===== */
+const pager=document.getElementById('pager'),pinfo=document.getElementById('pinfo'),prevB=document.getElementById('prevB'),nextB=document.getElementById('nextB');
+const list=document.getElementById('list'),nav=document.getElementById('nav'),q=document.getElementById('q');
+let unitFilter=-1;
+let cur=0,flat=[];
+let pinMode=false;
+const pins=new Set((()=>{try{return JSON.parse(localStorage.getItem('n3pins')||'[]')}catch(e){return[]}})());
+const savePins=()=>{try{localStorage.setItem('n3pins',JSON.stringify([...pins]))}catch(e){}};
+function build(){
+  flat=[];
+  UNITS.forEach((u,ui)=>{if(!pinMode&&unitFilter>=0&&unitFilter!==ui)return;u.cards.forEach(c=>{if(pinMode&&!pins.has(c.no))return;flat.push({u:u.name,c})});});
+  if(cur>=flat.length)cur=0;
+}
+function render(){
+  const c0=flat[cur];
+  if(!c0){list.innerHTML=pinMode?'<div class="empty">還沒有釘選的文法 📌<br>到卡片右上角點 📌 就會收藏在這裡</div>':'<div class="empty">找不到 🥲</div>';pager.style.visibility='hidden';pinfo.textContent='';return}
+  pager.style.visibility='visible';
+  const c=c0.c;
+  list.innerHTML=`<div class="unit">${c0.u}</div><section class="card" id="c${c.no}">
+    <div class="top"><span class="no">${c.no}</span><span class="title">${c.t}</span><button class="pinb${pins.has(c.no)?' on':''}" id="pinBtn" title="釘選／取消釘選" onclick="togglePin('${c.no}')">📌</button></div>
+    <div class="scene" title="點一下重播" onclick="replay(this)">${SCENES[c.scene]}</div>
+    <div class="sec"><span class="lab">接續</span><div class="formula">${c.form}</div></div>
+    <div class="sec"><span class="lab">白話拆解</span><div class="explain">${c.explain}</div></div>
+    <div class="sec"><span class="lab">例句</span> <span class="hint">（點句子看讀音＋拆解）</span>
+    ${c.ex.map(e=>`<div class="ex" onclick="this.classList.toggle('open')"><div class="jp">${e.jp}</div><div class="zh">${e.zh}</div><div class="more">${e.kana}<br>👉 ${e.why}</div></div>`).join('')}</div>
+    <div class="cmp">${c.cmp}</div></section>`;
+  pinfo.textContent=`${c.no}　(${cur+1} / ${flat.length})`;
+  prevB.disabled=cur===0;nextB.disabled=cur===flat.length-1;
+  window.scrollTo(0,0);
+}
+function updPin(){const b=document.getElementById('pinT');b.textContent='📌 釘選（'+pins.size+'）'+(pinMode?' ✕':'');b.classList.toggle('on',pinMode)}
+function togglePin(no){
+  if(pins.has(no))pins.delete(no);else pins.add(no);
+  savePins();updPin();
+  if(pinMode&&!pins.has(no)){build();if(cur>=flat.length)cur=Math.max(0,flat.length-1);render();return}
+  const b=document.getElementById('pinBtn');if(b)b.classList.toggle('on',pins.has(no));
+}
+function setPinMode(on){pinMode=on;cur=0;if(on){nav.hidden=true;navTitle()}updPin();build();render();window.scrollTo(0,0)}
+document.getElementById('pinT').onclick=()=>setPinMode(!pinMode);
+function go(d){const n=cur+d;if(n<0||n>=flat.length)return;cur=n;render()}
+function replay(el){const s=el.innerHTML;el.innerHTML='';void el.offsetWidth;el.innerHTML=s}
+const uLabel=u=>u.name.replace('第','').replace('單元','').trim();
+const navT=document.getElementById('navT'),sug=document.getElementById('sug');
+function navTitle(){navT.textContent='📚 單元：'+(unitFilter<0?'全部':uLabel(UNITS[unitFilter]))+(nav.hidden?' ▾':' ▴')}
+function buildNav(){
+  nav.innerHTML='<button class="on" data-u="-1">全部</button>'+UNITS.map((u,i)=>`<button data-u="${i}">${uLabel(u)}</button>`).join('');
+  nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;unitFilter=+b.dataset.u;pinMode=false;updPin();cur=0;[...nav.children].forEach(x=>x.classList.toggle('on',x===b));nav.hidden=true;navTitle();build();render()};
+  navT.onclick=()=>{nav.hidden=!nav.hidden;navTitle()};navTitle();
+}
+/* 搜尋候選 */
+const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function hl(t,kw){const i=t.toLowerCase().indexOf(kw);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+kw.length))+'</mark>'+esc(t.slice(i+kw.length))}
+function snippet(c,kw){const fields=[['接續',c.form],['說明',c.explain],['比較',c.cmp]];
+  c.ex.forEach(e=>fields.push(['例',e.jp+'　'+e.zh],['例',e.kana],['例',e.why]));
+  for(let [l,t] of fields){t=(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');const i=t.toLowerCase().indexOf(kw);if(i>=0){const s=Math.max(0,i-12);return l+'：'+(s?'…':'')+t.slice(s,s+44)}}return ''}
+function openCard(c){
+  unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();
+  build();const k=flat.findIndex(f=>f.c===c);cur=k<0?0:k;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+/* 搜尋框工廠：頂端搜尋列與首頁搜尋共用 */
+function makeSearch(input,box,onPick){
+  let list=[],act=-1;
+  function show(){
+    const kw=input.value.trim().toLowerCase();act=-1;
+    if(!kw){box.hidden=true;list=[];return}
+    const hits=[];
+    UNITS.forEach(u=>u.cards.forEach(c=>{
+      const head=(c.no+' '+c.t).toLowerCase();
+      const blob=(c.form+c.explain+c.cmp+c.ex.map(e=>e.jp+e.kana+e.zh+e.why).join('')).toLowerCase();
+      if(head.includes(kw))hits.push({c,p:0});else if(blob.includes(kw))hits.push({c,p:1});
+    }));
+    hits.sort((a,b)=>a.p-b.p);list=hits.slice(0,8);
+    box.innerHTML=list.length?list.map((h,i)=>`<div class="it" data-i="${i}"><span><b>${esc(h.c.no)}</b>${hl(h.c.t,kw)}</span>${h.p?`<small>${hl(snippet(h.c,kw),kw)}</small>`:''}</div>`).join('')+(hits.length>8?`<div class="none">還有 ${hits.length-8} 筆，請輸入更多字…</div>`:''):'<div class="none">找不到符合的文法 🥲</div>';
+    box.hidden=false;
+  }
+  function pick(i){const h=list[i];if(!h)return;input.value='';box.hidden=true;input.blur();onPick(h.c)}
+  input.oninput=show;input.onfocus=show;
+  box.onmousedown=e=>{e.preventDefault();const it=e.target.closest('.it');if(it)pick(+it.dataset.i)};
+  input.onkeydown=e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!list.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;[...box.querySelectorAll('.it')].forEach((x,i)=>x.classList.toggle('act',i===act));box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){pick(act>=0?act:0)}
+    else if(e.key==='Escape'){box.hidden=true;input.blur()}
+  };
+  return{show,hide:()=>{box.hidden=true}};
+}
+const topSearch=makeSearch(q,sug,c=>openCard(c));
+document.addEventListener('click',e=>{if(!e.target.closest('#sbox'))sug.hidden=true;if(!e.target.closest('#hsbox')){const hs=document.getElementById('hsug');if(hs)hs.hidden=true}});
+prevB.onclick=()=>go(-1);nextB.onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(e.target===q)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>70)go(d<0?1:-1)});
+buildNav();updPin();build();render();
+
+/* ===== 開場動畫 + 首頁 ===== */
+const intro=document.getElementById('intro'),home=document.getElementById('home');
+document.getElementById('stage').innerHTML=`<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient><linearGradient id="grG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeccf"/><stop offset="1" stop-color="#8fd9ac"/></linearGradient></defs>
+<rect width="300" height="130" fill="url(#skyG)"/>
+${AT(250,42,`<g class="spinS">${SUN}</g>`,1.7)}
+<g class="drift" style="--dx:26px">${AT(58,38,CLOUD,1.1)}</g><g class="drift" style="--dx:-22px;animation-duration:9s">${AT(172,24,CLOUD,.8)}</g>
+<ellipse cx="60" cy="132" rx="95" ry="28" fill="#b5e6c6"/><ellipse cx="235" cy="134" rx="105" ry="32" fill="#9fdcb6"/>
+<rect y="128" width="300" height="112" fill="url(#grG)"/>
+<polygon points="45,128 55,128 171,240 91,240" fill="#f7ebcb"/>
+<g><circle cx="22" cy="170" r="3" fill="#ff9aa8"/><circle cx="40" cy="205" r="3.5" fill="#fff"/><circle cx="268" cy="160" r="3" fill="#ffd84d"/><circle cx="240" cy="205" r="3.5" fill="#ff9aa8"/><circle cx="205" cy="148" r="2.5" fill="#fff"/><circle cx="285" cy="215" r="3" fill="#fff"/><circle cx="14" cy="228" r="3" fill="#ffd84d"/></g>
+<g class="walk">
+ <g transform="translate(-46,11)"><g class="bounce"><g transform="scale(.8)">${CAT}</g></g></g>
+ <g class="kvA">${KID('hold')}</g><g class="kvB">${KID('still hold')}</g>
+ <g transform="translate(13,14)"><g class="bounce" style="animation-duration:.6s"><g transform="scale(.42)">${VOLLEY}</g></g></g>
+</g>
+<g class="shout"><path d="M112 118 L128 138 L140 118Z" fill="#fff" stroke="#4a3f47" stroke-width="2"/><rect x="24" y="84" width="252" height="36" rx="16" fill="#fff" stroke="#4a3f47" stroke-width="2"/><rect x="114" y="116" width="25" height="5" fill="#fff"/><text x="150" y="108" font-size="15" font-weight="800" fill="#4a3f47" text-anchor="middle">N3も、一歩ずつがんばろう！</text></g>
+</svg>`;
+const EXAM=new Date(2027,6,4);
+const daysLeft=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((EXAM-t)/864e5)};
+let homeNo=null,homeHit=null;
+function randCard(){const all=[];UNITS.forEach(u=>u.cards.forEach(c=>all.push({u:u.name,c})));let r;do{r=all[Math.floor(Math.random()*all.length)]}while(all.length>1&&homeHit&&r.c===homeHit.c);return r}
+function renderHome(again){
+  if(again||!homeHit)homeHit=randCard();
+  const c=homeHit.c,d=daysLeft();
+  const msg=d>30?'還有時間，一天一點點慢慢來':d>7?'進入衝刺期，加油！':d>0?'最後衝刺，保持節奏！':d===0?'今天就是考試日，加油！':'考試已結束，辛苦了！';
+  const num=d>0?`<b>${d}</b> 天`:d===0?`<b>今天</b>`:`<b>—</b>`;
+  const e=c.ex[0];
+  home.innerHTML=`<div class="hbox"><div id="hsbox"><input id="hq" placeholder="🔍 搜尋文法：について、比較、被動…" autocomplete="off" enterkeyhint="search"><div id="hsug" hidden></div></div><div class="hhello">にほんご N3 🍀</div>
+  <div class="cd"><div class="cdl">距離 JLPT N3 考試（2027/7/4 日・暫定）還有</div><div class="cdn">${num}</div><div class="cds">${msg}</div></div>
+  <div class="hlab">🎲 今日隨機文法　<span style="font-weight:600">${homeHit.u}</span></div>
+  <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${c.t}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
+  <div class="scene" onclick="replay(this)">${SCENES[c.scene]}</div>
+  <div class="sec secf"><span class="lab">接續</span><div class="formula">${c.form}</div></div>
+  <div class="sec secex"><span class="lab">例句</span><div class="ex open"><div class="jp">${e.jp}</div><div class="zh">${e.zh}</div></div></div></section>
+  <div class="hbtn"><button class="pri" id="hOpen">📖 看這張卡</button><button id="hAgain">🎲 換一張</button><button id="hAll">📚 全部卡片</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
+  home.scrollTop=0;
+  makeSearch(document.getElementById('hq'),document.getElementById('hsug'),c=>{openCard(c);closeHome()});
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches&&introDone)document.getElementById('hq').focus();
+  const fm=home.querySelector('.formula');if(fm&&fm.scrollHeight>fm.clientHeight+1)fm.classList.add('fade');
+  document.getElementById('hOpen').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();const k=flat.findIndex(f=>f.c===c);cur=k<0?0:k;render();closeHome()};
+  document.getElementById('hAgain').onclick=()=>renderHome(true);
+  document.getElementById('homePin').onclick=e=>{if(pins.has(c.no))pins.delete(c.no);else pins.add(c.no);savePins();updPin();e.currentTarget.classList.toggle('on',pins.has(c.no));document.getElementById('hPin').textContent='📌 我的釘選（'+pins.size+'）'};
+  document.getElementById('hAll').onclick=closeHome;
+  document.getElementById('hPin').onclick=()=>{setPinMode(true);closeHome()};
+}
+function openHome(){renderHome(true);home.classList.remove('out');document.body.classList.add('lock')}
+function closeHome(){home.classList.add('out');document.body.classList.remove('lock');window.scrollTo(0,0)}
+document.getElementById('homeBtn').onclick=openHome;
+let introDone=false;
+function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>intro.remove(),800)}
+intro.onclick=endIntro;
+renderHome(true);home.classList.remove('out');
+{const bar=document.getElementById('ldb'),pc=document.getElementById('ldp'),lb=document.getElementById('ldl');const T0=performance.now(),DUR=4200;
+ (function tick(now){if(introDone)return;const t=now-T0,p=Math.min(1,t/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;bar.style.width=(e*100)+'%';
+  if(p<1)pc.textContent=Math.round(e*100)+'%';else lb.textContent='準備OK！✨';
+  if(t>6800){endIntro();return}requestAnimationFrame(tick)})(T0)}
+</script>
+</body>
+</html>
