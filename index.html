@@ -296,6 +296,14 @@ html:has(body.lock){overflow:hidden}
 @keyframes thdrop{0%,12%{transform:scaleY(1)}72%,100%{transform:scaleY(.28)}}
 .barup{transform-box:fill-box;transform-origin:50% 100%;animation:barup 3.2s ease-out infinite backwards}
 @keyframes barup{0%{transform:scaleY(0)}45%,100%{transform:scaleY(1)}}
+/* ⚖️ 易混辨析 */
+.lab.diffl{background:#fff3c4;color:#8a6a00}
+.diff{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5;background:#fff;border:2px solid var(--pink);border-radius:12px;overflow:hidden;margin-top:6px}
+.diff th{background:#eefaf6;color:var(--coral);padding:8px 8px;text-align:left;vertical-align:top;white-space:nowrap;font-size:14px}
+.diff td{padding:8px 10px;font-weight:700}
+.diff tr+tr th,.diff tr+tr td{border-top:1px dashed #cfe7df}
+.diff .dex{display:block;font-weight:400;color:#6f8580;font-size:13px;margin-top:2px}
+.dkey{margin-top:8px;background:#fff3c4;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:700;line-height:1.6}
 </style>
 </head>
 <body class="lock">
@@ -718,6 +726,110 @@ const UNITS=[
 ]}
 ];
 
+/* ===== ⚖️ 易混辨析（意思相近但有差別的句型）=====
+   rows：[句型, 關鍵差別, 例句]　key：一句話記法 */
+const D_TAISHITE={rows:[
+ ['に対して','👉 動作、態度「朝向」某人','先生に対して失礼だ'],
+ ['について','💬 話題的「內容」（日常）','将来について話す'],
+ ['に関して','📄 ≈について，但正式、書面','この件に関して説明する']],
+ key:'對人的態度→に対して；聊什麼→について；開會、公告→に関して'};
+const D_TOSHITE={rows:[
+ ['にとって','👀 從誰的「角度」評價','子どもにとって難しい'],
+ ['として','🎫 以什麼「身分」去做','親として子どもを守る'],
+ ['に対して','👉 對誰做動作、表現態度','子どもに対して優しい']],
+ key:'にとって 後面是評價；として 後面是行動；に対して 後面是對人的態度'};
+const D_SHITAGATTE={rows:[
+ ['に従って','📐「遵照」＋「隨著」都可以','指示に従って逃げる'],
+ ['につれて','📈 只有「隨著」','時間がたつにつれて慣れる'],
+ ['とともに','🤝「一起」「隨著」「同時」（書面）','家族とともに暮らす']],
+ key:'照著規則、指示 → 只能用に従って'};
+const DIFF={
+"02":{rows:[
+ ['日本でも','📍 で＋も：在日本「也」','日本でも人気がある'],
+ ['子どもでも','💪 でも：就算是…也／連…都','子どもでもできる']],
+ key:'拆成「で＋も」說得通（地點、手段）就是で＋も'},
+"04":{rows:[
+ ['これから難しくなる','🔄 說「會變難」（變化）','これから寒くなる'],
+ ['これからが難しい','🎯 強調「從這段開始」才難','ここからが本番だ']],
+ key:'からが＝把「後面這一段」當主角'},
+"05":{rows:[
+ ['まで','🔁 一直「持續」到那時','5時まで働く'],
+ ['までに','⏰「期限」前完成一次就好','5時までに帰る']],
+ key:'動作一直做→まで；一次做完就好→までに'},
+"06":{rows:[
+ ['までに','⏰ 期限（之前完成）','金曜までに出す'],
+ ['までで','📏 範圍（到…為止）','ここまでで終わり']],
+ key:'までに 看「截止」；までで 看「範圍」'},
+"08":D_TAISHITE,"09":D_TAISHITE,"10":D_TAISHITE,
+"11":{rows:[
+ ['で（原因）','💬 口語、日常','台風で電車が止まった'],
+ ['によって','📰 正式、新聞、公告','台風によって電車が止まった']],
+ key:'意思一樣，によって 比較正式'},
+"12":D_TOSHITE,"16":D_TOSHITE,
+"13":D_SHITAGATTE,"15":D_SHITAGATTE,
+"14":{rows:[
+ ['より','💬 口語，常配「のほうが」','兄より弟のほうが高い'],
+ ['に比べて','📄 較正式，可放句首','兄に比べて弟は高い']],
+ key:'意思一樣，に比べて 比較書面'},
+"17":{rows:[
+ ['とは','📄 書面、正式的定義','ノマドとは〜のことだ'],
+ ['って','💬 口語版','ノマドって何？']],
+ key:'寫文章用とは，聊天用って'},
+"18":{rows:[
+ ['〜とか','🌫️ 模糊的聽說，不太確定','結婚するとか'],
+ ['〜そうだ','📢 有消息來源的傳聞','結婚するそうだ'],
+ ['〜らしい','🔍 聽說＋自己的推測','結婚するらしい']],
+ key:'確定度：そうだ ＞ らしい ＞ とか'},
+"19":{rows:[
+ ['〜っけ','🧠 本來知道，只是忘了','何時だっけ？'],
+ ['〜か','❓ 單純不知道，發問','何時ですか？']],
+ key:'忘記了→っけ；根本不知道→か'},
+"20":{rows:[
+ ['って（＝と）','🗣️ 引用','休むって言ってた'],
+ ['って（＝は）','💡 提出話題','夏って暑いね'],
+ ['って（句尾）','📢 聽說','休むって']],
+ key:'看位置：引用、話題、句尾聽說'},
+"21":{rows:[
+ ['名詞＋でも','💪 連…都（一般）','子どもでも知っている'],
+ ['名詞＋だって','💪 同上，口語、語氣更強','子どもだって知ってる'],
+ ['句首 でも','↩️ 轉折「可是」','でも、行きたい'],
+ ['句首 だって','🙇 辯解「因為…嘛」','だって、眠いもん']],
+ key:'句首でも＝可是；句首だって＝因為嘛'},
+"22":{rows:[
+ ['で','💬 日常說話','会議室で行う'],
+ ['にて','📄 公告、廣播、正式文件','会議室にて行う']],
+ key:'意思一樣，にて 只是正式版'},
+"23":{rows:[
+ ['〜には','🔑 後面接「需要什麼／怎樣比較好」','入るには勉強が必要だ'],
+ ['〜ために','🏃 後面接「為了目的去做的事」','入るために毎日勉強している']],
+ key:'には→條件、評價；ために→實際行動'},
+"24":{rows:[
+ ['かな','👫 男女都用','晴れるかな'],
+ ['かしら','👩 女性用語、較老派','晴れるかしら']],
+ key:'意思一樣，差在說話的人'},
+"25":{rows:[
+ ['かな','👫 男女都用','来たかな'],
+ ['かしら','👩 女性用語、較老派','来たかしら']],
+ key:'意思一樣，差在說話的人'},
+"27":{rows:[
+ ['〜のが','✨ 接 好き・上手・速い・見える・聞こえる','走るのが速い'],
+ ['〜のを','✋ 接 見る・待つ・忘れる・手伝う','来るのを待つ']],
+ key:'形容詞／自動詞→のが；他動詞→のを'},
+"28":{rows:[
+ ['〜の','🎬 眼前看到、聽到的具體情景','寝ているのを見た'],
+ ['〜こと','📝 抽象的內容、事實','医者になることが夢だ']],
+ key:'見る・聞く・待つ 用の；話す・約束する、です前 用こと'},
+"29":{rows:[
+ ['のに（用途）','🧰 後面接 使う・必要・かかる','書くのに3時間かかる'],
+ ['のに（逆接）','😤 明明…卻（帶不滿、意外）','雨なのに出かけた']],
+ key:'看後面：接 使う／必要／かかる 就是用途'},
+"30":{rows:[
+ ['から','🗣️ 主觀理由，可接命令、意志','危ないから触るな'],
+ ['ので','🙇 客觀、客氣，請假、道歉常用','用事があるので失礼します']],
+ key:'要命令別人→から；要客氣→ので'}
+};
+UNITS.forEach(u=>u.cards.forEach(c=>{if(DIFF[c.no])c.diff=DIFF[c.no]}));
+
 /* ===== 畫面 ===== */
 const pager=document.getElementById('pager'),pinfo=document.getElementById('pinfo'),prevB=document.getElementById('prevB'),nextB=document.getElementById('nextB');
 const list=document.getElementById('list'),nav=document.getElementById('nav'),q=document.getElementById('q');
@@ -743,6 +855,7 @@ function render(){
     <div class="sec"><span class="lab">白話拆解</span><div class="explain">${c.explain}</div></div>
     <div class="sec"><span class="lab">例句</span> <span class="hint">（點句子看讀音＋拆解）</span>
     ${c.ex.map(e=>`<div class="ex" onclick="this.classList.toggle('open')"><div class="jp">${e.jp}</div><div class="zh">${e.zh}</div><div class="more">${e.kana}<br>👉 ${e.why}</div></div>`).join('')}</div>
+    ${c.diff?`<div class="sec"><span class="lab diffl">⚖️ 易混辨析</span><table class="diff">${c.diff.rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}<span class="dex">${r[2]}</span></td></tr>`).join('')}</table>${c.diff.key?`<div class="dkey">🔑 ${c.diff.key}</div>`:''}</div>`:''}
     <div class="cmp">${c.cmp}</div></section>`;
   pinfo.textContent=`${c.no}　(${cur+1} / ${flat.length})`;
   prevB.disabled=cur===0;nextB.disabled=cur===flat.length-1;
@@ -770,7 +883,7 @@ function buildNav(){
 /* 搜尋候選 */
 const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 function hl(t,kw){const i=t.toLowerCase().indexOf(kw);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+kw.length))+'</mark>'+esc(t.slice(i+kw.length))}
-function snippet(c,kw){const fields=[['接續',c.form],['說明',c.explain],['比較',c.cmp]];
+function snippet(c,kw){const fields=[['接續',c.form],['說明',c.explain],['比較',c.cmp]];if(c.diff)fields.push(['辨析',c.diff.rows.map(r=>r.join(' ')).join('／')+' '+(c.diff.key||'')]);
   c.ex.forEach(e=>fields.push(['例',e.jp+'　'+e.zh],['例',e.kana],['例',e.why]));
   for(let [l,t] of fields){t=(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');const i=t.toLowerCase().indexOf(kw);if(i>=0){const s=Math.max(0,i-12);return l+'：'+(s?'…':'')+t.slice(s,s+44)}}return ''}
 function openCard(c){
@@ -786,7 +899,7 @@ function makeSearch(input,box,onPick){
     const hits=[];
     UNITS.forEach(u=>u.cards.forEach(c=>{
       const head=(c.no+' '+c.t).toLowerCase();
-      const blob=(c.form+c.explain+c.cmp+c.ex.map(e=>e.jp+e.kana+e.zh+e.why).join('')).toLowerCase();
+      const blob=(c.form+c.explain+c.cmp+(c.diff?c.diff.rows.flat().join('')+(c.diff.key||''):'')+c.ex.map(e=>e.jp+e.kana+e.zh+e.why).join('')).toLowerCase();
       if(head.includes(kw))hits.push({c,p:0});else if(blob.includes(kw))hits.push({c,p:1});
     }));
     hits.sort((a,b)=>a.p-b.p);list=hits.slice(0,8);
