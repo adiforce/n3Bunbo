@@ -301,6 +301,10 @@ html:has(body.lock){overflow:hidden}
 @keyframes goback{0%,8%{transform:translateX(0)}42%,58%{transform:translateX(185px)}92%,100%{transform:translateX(0)}}
 .drawl{stroke-dasharray:160;animation:drawl 2.6s ease-out infinite}
 @keyframes drawl{0%{stroke-dashoffset:160}60%,100%{stroke-dashoffset:0}}
+/* 🔁 N4 進階 */
+.n4box{margin:0 16px 10px;padding:8px 12px;border-radius:12px;background:#f3f0ff;border:2px dashed #b9a8f0;font-size:14px;line-height:1.7}
+.n4box b{color:#6b4fd6}
+.n4tag{display:inline-block;font-size:11px;font-weight:800;color:#6b4fd6;background:#f3f0ff;border:1px solid #b9a8f0;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 /* ⚖️ 易混辨析 */
 .lab.diffl{background:#fff3c4;color:#8a6a00}
 .diff{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5;background:#fff;border:2px solid var(--pink);border-radius:12px;overflow:hidden;margin-top:6px}
@@ -1115,7 +1119,24 @@ Object.assign(DIFF,{
 "49":D_OKI_GOTO,"50":D_OKI_GOTO
 });
 
-UNITS.forEach(u=>u.cards.forEach(c=>{if(DIFF[c.no])c.diff=DIFF[c.no]}));
+/* ===== 🔁 N4 學過的句型：ref＝N4小卡編號，neu＝N3 這張新增的重點 ===== */
+const N4REF={
+"05":{ref:"08 〜までに",neu:"動詞辞書形＋までに（暗くなるまでに）、加強語氣的「までには」"},
+"18":{ref:"09 〜とか",neu:"句尾「〜とか」＝不太確定的傳聞；動詞也能用とか舉例；模糊引用「〜とか言われた」"},
+"29":{ref:"66 〜のに（逆接）",neu:"寫法一樣，但這張是全新的「用途」用法：〜のに使う／必要／かかる"},
+"30":{ref:"65 〜ので",neu:"丁寧形「〜ますので」；和「から」在什麼場合該用哪個"},
+"31":{ref:"45 〜ていく",neu:"「消えていく」＝慢慢消失；「増えていく」這類從現在往後的變化"},
+"32":{ref:"44 〜てくる",neu:"「10年働いてきた」＝從過去一路持續到現在"},
+"33":{ref:"41 〜ている",neu:"用法和 N4 相同，重點在跟「てある」的分辨 ⚖️"},
+"34":{ref:"42 〜てある",neu:"用法和 N4 相同，重點在跟「ている」「ておく」的分辨 ⚖️"},
+"35":{ref:"46 〜ておく",neu:"用法和 N4 相同，重點在跟「てある」「っぱなし」的分辨 ⚖️"},
+"36":{ref:"43 〜てみる",neu:"用法和 N4 相同，重點在跟「てみせる」的分辨 ⚖️"},
+"38":{ref:"47 〜てしまう",neu:"用法和 N4 相同，重點在跟單純「〜た」的語氣差別 ⚖️"},
+"40":{ref:"26 〜やすい",neu:"用法和 N4 相同，重點在「やすい／にくい／がたい」三個的分辨 ⚖️"},
+"41":{ref:"27 〜にくい",neu:"用法和 N4 相同，重點在跟「がたい」的分辨 ⚖️"}
+};
+
+UNITS.forEach(u=>u.cards.forEach(c=>{if(DIFF[c.no])c.diff=DIFF[c.no];if(N4REF[c.no])c.n4=N4REF[c.no]}));
 /* ===== 畫面 ===== */
 const pager=document.getElementById('pager'),pinfo=document.getElementById('pinfo'),prevB=document.getElementById('prevB'),nextB=document.getElementById('nextB');
 const list=document.getElementById('list'),nav=document.getElementById('nav'),q=document.getElementById('q');
@@ -1135,8 +1156,9 @@ function render(){
   pager.style.visibility='visible';
   const c=c0.c;
   list.innerHTML=`<div class="unit">${c0.u}</div><section class="card" id="c${c.no}">
-    <div class="top"><span class="no">${c.no}</span><span class="title">${c.t}</span><button class="pinb${pins.has(c.no)?' on':''}" id="pinBtn" title="釘選／取消釘選" onclick="togglePin('${c.no}')">📌</button></div>
+    <div class="top"><span class="no">${c.no}</span><span class="title">${c.t}${c.n4?'<span class="n4tag">🔁N4</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="pinBtn" title="釘選／取消釘選" onclick="togglePin('${c.no}')">📌</button></div>
     <div class="scene" title="點一下重播" onclick="replay(this)">${SCENES[c.scene]}</div>
+    ${c.n4?`<div class="n4box"><b>🔁 N4 進階</b>　N4 小卡 ${c.n4.ref} 學過<br><b>N3 新增</b>　${c.n4.neu}</div>`:''}
     <div class="sec"><span class="lab">接續</span><div class="formula">${c.form}</div></div>
     <div class="sec"><span class="lab">白話拆解</span><div class="explain">${c.explain}</div></div>
     <div class="sec"><span class="lab">例句</span> <span class="hint">（點句子看讀音＋拆解）</span>
@@ -1189,7 +1211,7 @@ function makeSearch(input,box,onPick){
       if(head.includes(kw))hits.push({c,p:0});else if(blob.includes(kw))hits.push({c,p:1});
     }));
     hits.sort((a,b)=>a.p-b.p);list=hits.slice(0,8);
-    box.innerHTML=list.length?list.map((h,i)=>`<div class="it" data-i="${i}"><span><b>${esc(h.c.no)}</b>${hl(h.c.t,kw)}</span>${h.p?`<small>${hl(snippet(h.c,kw),kw)}</small>`:''}</div>`).join('')+(hits.length>8?`<div class="none">還有 ${hits.length-8} 筆，請輸入更多字…</div>`:''):'<div class="none">找不到符合的文法 🥲</div>';
+    box.innerHTML=list.length?list.map((h,i)=>`<div class="it" data-i="${i}"><span><b>${esc(h.c.no)}</b>${hl(h.c.t,kw)}${h.c.n4?'<span class="n4tag">🔁N4</span>':''}</span>${h.p?`<small>${hl(snippet(h.c,kw),kw)}</small>`:''}</div>`).join('')+(hits.length>8?`<div class="none">還有 ${hits.length-8} 筆，請輸入更多字…</div>`:''):'<div class="none">找不到符合的文法 🥲</div>';
     box.hidden=false;
   }
   function pick(i){const h=list[i];if(!h)return;input.value='';box.hidden=true;input.blur();onPick(h.c)}
@@ -1241,7 +1263,7 @@ function renderHome(again){
   home.innerHTML=`<div class="hbox"><div id="hsbox"><input id="hq" placeholder="🔍 搜尋文法：について、比較、被動…" autocomplete="off" enterkeyhint="search"><div id="hsug" hidden></div></div><div class="hhello">にほんご N3 🍀</div>
   <div class="cd"><div class="cdl">距離 JLPT N3 考試（2027/7/4 日・暫定）還有</div><div class="cdn">${num}</div><div class="cds">${msg}</div></div>
   <div class="hlab">🎲 今日隨機文法　<span style="font-weight:600">${homeHit.u}</span></div>
-  <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${c.t}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
+  <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${c.t}${c.n4?'<span class="n4tag">🔁N4</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
   <div class="scene" onclick="replay(this)">${SCENES[c.scene]}</div>
   <div class="sec secf"><span class="lab">接續</span><div class="formula">${c.form}</div></div>
   <div class="sec secex"><span class="lab">例句</span><div class="ex open"><div class="jp">${e.jp}</div><div class="zh">${e.zh}</div></div></div></section>
