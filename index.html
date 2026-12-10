@@ -2883,12 +2883,17 @@ ${AT(250,42,`<g class="spinS">${SUN}</g>`,1.7)}
 <g class="shout"><path d="M112 118 L128 138 L140 118Z" fill="#fff" stroke="#4a3f47" stroke-width="2"/><rect x="24" y="84" width="252" height="36" rx="16" fill="#fff" stroke="#4a3f47" stroke-width="2"/><rect x="114" y="116" width="25" height="5" fill="#fff"/><text x="150" y="108" font-size="15" font-weight="800" fill="#4a3f47" text-anchor="middle">N3も、一歩ずつがんばろう！</text></g>
 </svg>`;
 let homeNo=null,homeHit=null;
+const EXAM=new Date(2027,6,4);
+const daysLeft=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((EXAM-t)/864e5)};
 function lastCard(){let no=null;try{no=localStorage.getItem('n3last')}catch(e){}let first=null,hit=null;UNITS.forEach(u=>u.cards.forEach(c=>{if(!first)first={u:u.name,c};if(c.no===no)hit={u:u.name,c}}));return hit?{...hit,saved:true}:{...first,saved:false}}
 function renderHome(again){
   homeHit=lastCard();
-  const c=homeHit.c;
+  const c=homeHit.c,d=daysLeft();
+  const msg=d>30?'還有時間，一天一點點慢慢來':d>7?'進入衝刺期，加油！':d>0?'最後衝刺，保持節奏！':d===0?'今天就是考試日，加油！':'考試已結束，辛苦了！';
+  const num=d>0?`<b>${d}</b> 天`:d===0?`<b>今天</b>`:`<b>—</b>`;
   const e=c.ex[0];
   home.innerHTML=`<div class="hbox"><div id="hsbox"><input id="hq" placeholder="🔍 搜尋文法：について、比較、被動…" autocomplete="off" enterkeyhint="search"><div id="hsug" hidden></div></div><div class="hhello">にほんご N3 🍀</div>
+  <div class="cd"><div class="cdl">距離 JLPT N3 考試（2027/7/4 日・暫定）還有</div><div class="cdn">${num}</div><div class="cds">${msg}</div></div>
   <div class="hbtn hall"><button class="pri big" id="hAll">📚 全部卡片（${flat.length||UNITS.reduce((a,u)=>a+u.cards.length,0)} 張）</button></div>
   <div class="hlab">${homeHit.saved?'📍 上次看到':'📍 從第一張開始'}　<span style="font-weight:600">${homeHit.u}</span></div>
   <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${RB(c.t)}${c.n4?'<span class="n4tag">🔁N4</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
