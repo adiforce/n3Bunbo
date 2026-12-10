@@ -309,6 +309,11 @@ html:has(body.lock){overflow:hidden}
 .n4box{margin:0 16px 10px;padding:8px 12px;border-radius:12px;background:#f3f0ff;border:2px dashed #b9a8f0;font-size:14px;line-height:1.7}
 .n4box b{color:#6b4fd6}
 .n4tag{display:inline-block;font-size:11px;font-weight:800;color:#6b4fd6;background:#f3f0ff;border:1px solid #b9a8f0;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+/* 首頁按鈕 */
+#home .hbtn.hall{margin:12px 0 14px}
+#home .hbtn button.big{flex:1 1 100%;padding:15px 10px;font-size:18px;letter-spacing:.5px;box-shadow:0 4px 0 #0b7a68;border-radius:16px}
+#home .hbtn button.big:active{transform:translateY(3px);box-shadow:0 1px 0 #0b7a68}
+#home .hbtn button.go{background:#fff;color:var(--coral);border:2px solid var(--coral)}
 /* ⚖️ 易混辨析 */
 .lab.diffl{background:#fff3c4;color:#8a6a00}
 .diff{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5;background:#fff;border:2px solid var(--pink);border-radius:12px;overflow:hidden;margin-top:6px}
@@ -2773,6 +2778,7 @@ function render(){
   if(!c0){list.innerHTML=pinMode?'<div class="empty">還沒有釘選的文法 📌<br>到卡片右上角點 📌 就會收藏在這裡</div>':'<div class="empty">找不到 🥲</div>';pager.style.visibility='hidden';pinfo.textContent='';return}
   pager.style.visibility='visible';
   const c=c0.c;
+  if(window.trackLast)try{localStorage.setItem('n3last',c.no)}catch(e){}
   list.innerHTML=`<div class="unit">${c0.u}</div><section class="card" id="c${c.no}">
     <div class="top"><span class="no">${c.no}</span><span class="title">${c.t}${c.n4?'<span class="n4tag">🔁N4</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="pinBtn" title="釘選／取消釘選" onclick="togglePin('${c.no}')">📌</button></div>
     <div class="scene" title="點一下重播" onclick="replay(this)">${SCENES[c.scene]}</div>
@@ -2871,33 +2877,33 @@ ${AT(250,42,`<g class="spinS">${SUN}</g>`,1.7)}
 const EXAM=new Date(2027,6,4);
 const daysLeft=()=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((EXAM-t)/864e5)};
 let homeNo=null,homeHit=null;
-function randCard(){const all=[];UNITS.forEach(u=>u.cards.forEach(c=>all.push({u:u.name,c})));let r;do{r=all[Math.floor(Math.random()*all.length)]}while(all.length>1&&homeHit&&r.c===homeHit.c);return r}
+function lastCard(){let no=null;try{no=localStorage.getItem('n3last')}catch(e){}let first=null,hit=null;UNITS.forEach(u=>u.cards.forEach(c=>{if(!first)first={u:u.name,c};if(c.no===no)hit={u:u.name,c}}));return hit?{...hit,saved:true}:{...first,saved:false}}
 function renderHome(again){
-  if(again||!homeHit)homeHit=randCard();
+  homeHit=lastCard();
   const c=homeHit.c,d=daysLeft();
   const msg=d>30?'還有時間，一天一點點慢慢來':d>7?'進入衝刺期，加油！':d>0?'最後衝刺，保持節奏！':d===0?'今天就是考試日，加油！':'考試已結束，辛苦了！';
   const num=d>0?`<b>${d}</b> 天`:d===0?`<b>今天</b>`:`<b>—</b>`;
   const e=c.ex[0];
   home.innerHTML=`<div class="hbox"><div id="hsbox"><input id="hq" placeholder="🔍 搜尋文法：について、比較、被動…" autocomplete="off" enterkeyhint="search"><div id="hsug" hidden></div></div><div class="hhello">にほんご N3 🍀</div>
   <div class="cd"><div class="cdl">距離 JLPT N3 考試（2027/7/4 日・暫定）還有</div><div class="cdn">${num}</div><div class="cds">${msg}</div></div>
-  <div class="hlab">🎲 今日隨機文法　<span style="font-weight:600">${homeHit.u}</span></div>
+  <div class="hbtn hall"><button class="pri big" id="hAll">📚 全部卡片（${flat.length||UNITS.reduce((a,u)=>a+u.cards.length,0)} 張）</button></div>
+  <div class="hlab">${homeHit.saved?'📍 上次看到':'📍 從第一張開始'}　<span style="font-weight:600">${homeHit.u}</span></div>
   <section class="card"><div class="top"><span class="no">${c.no}</span><span class="title">${c.t}${c.n4?'<span class="n4tag">🔁N4</span>':''}</span><button class="pinb${pins.has(c.no)?' on':''}" id="homePin" title="釘選／取消釘選">📌</button></div>
   <div class="scene" onclick="replay(this)">${SCENES[c.scene]}</div>
   <div class="sec secf"><span class="lab">接續</span><div class="formula">${c.form}</div></div>
   <div class="sec secex"><span class="lab">例句</span><div class="ex open"><div class="jp">${e.jp}</div><div class="zh">${e.zh}</div></div></div></section>
-  <div class="hbtn"><button class="pri" id="hOpen">📖 看這張卡</button><button id="hAgain">🎲 換一張</button><button id="hAll">📚 全部卡片</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
+  <div class="hbtn"><button class="go" id="hOpen">▶ ${homeHit.saved?'從這張繼續':'開始看'}</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
   home.scrollTop=0;
   makeSearch(document.getElementById('hq'),document.getElementById('hsug'),c=>{openCard(c);closeHome()});
   if(window.matchMedia&&matchMedia('(hover:hover)').matches&&introDone)document.getElementById('hq').focus();
   const fm=home.querySelector('.formula');if(fm&&fm.scrollHeight>fm.clientHeight+1)fm.classList.add('fade');
   document.getElementById('hOpen').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();const k=flat.findIndex(f=>f.c===c);cur=k<0?0:k;render();closeHome()};
-  document.getElementById('hAgain').onclick=()=>renderHome(true);
   document.getElementById('homePin').onclick=e=>{if(pins.has(c.no))pins.delete(c.no);else pins.add(c.no);savePins();updPin();e.currentTarget.classList.toggle('on',pins.has(c.no));document.getElementById('hPin').textContent='📌 我的釘選（'+pins.size+'）'};
-  document.getElementById('hAll').onclick=closeHome;
+  document.getElementById('hAll').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();cur=0;render();closeHome()};
   document.getElementById('hPin').onclick=()=>{setPinMode(true);closeHome()};
 }
-function openHome(){renderHome(true);home.classList.remove('out');document.body.classList.add('lock')}
-function closeHome(){home.classList.add('out');document.body.classList.remove('lock');window.scrollTo(0,0)}
+function openHome(){window.trackLast=false;renderHome(true);home.classList.remove('out');document.body.classList.add('lock')}
+function closeHome(){window.trackLast=true;home.classList.add('out');document.body.classList.remove('lock');window.scrollTo(0,0)}
 document.getElementById('homeBtn').onclick=openHome;
 let introDone=false;
 function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>intro.remove(),800)}
