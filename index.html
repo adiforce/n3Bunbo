@@ -2900,7 +2900,7 @@ function renderHome(again){
   <div class="sec secf"><span class="lab">接續</span><div class="formula">${RB(c.form)}</div></div>
   <div class="sec secex"><span class="lab">例句</span><div class="ex open"><div class="jp">${RB(e.jp)}</div><div class="zh">${e.zh}</div></div></div></section>
   <div class="hbtn hall"><button class="pri big" id="hAll">📚 全部卡片（${flat.length||UNITS.reduce((a,u)=>a+u.cards.length,0)} 張）</button></div>
-  <div class="hbtn"><button class="go" id="hOpen">▶ ${homeHit.saved?'從這張繼續':'開始看'}</button><button id="hPin">📌 我的釘選（${pins.size}）</button></div></div>`;
+  <div class="hbtn"><button class="go" id="hOpen">▶ ${homeHit.saved?'從這張繼續':'開始看'}</button><button id="hPin">📌 我的釘選（${pins.size}）</button><button id="hListen">🎧 聽力練習</button></div></div>`;
   home.scrollTop=0;
   makeSearch(document.getElementById('hq'),document.getElementById('hsug'),c=>{openCard(c);closeHome()});
   if(window.matchMedia&&matchMedia('(hover:hover)').matches&&introDone)document.getElementById('hq').focus();
@@ -2909,6 +2909,7 @@ function renderHome(again){
   document.getElementById('homePin').onclick=e=>{if(pins.has(c.no))pins.delete(c.no);else pins.add(c.no);savePins();updPin();e.currentTarget.classList.toggle('on',pins.has(c.no));document.getElementById('hPin').textContent='📌 我的釘選（'+pins.size+'）'};
   document.getElementById('hAll').onclick=()=>{unitFilter=-1;pinMode=false;updPin();[...nav.children].forEach((x,k)=>x.classList.toggle('on',k===0));navTitle();build();cur=0;render();closeHome()};
   document.getElementById('hPin').onclick=()=>{setPinMode(true);closeHome()};
+  document.getElementById('hListen').onclick=()=>{location.href='listening.html'};
 }
 function openHome(){window.trackLast=false;renderHome(true);home.classList.remove('out');document.body.classList.add('lock')}
 function closeHome(){window.trackLast=true;home.classList.add('out');document.body.classList.remove('lock');window.scrollTo(0,0)}

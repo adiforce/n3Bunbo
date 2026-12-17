@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>N3 聽力練習</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#f1fbf8;--card:#fff;--ink:#3b3340;--sub:#8a7f8e;--line:#d6ece6;--pri:#12a08a;--pri2:#d4f3e6;--ok:#2fa36b;--okbg:#e3f6ec;--ng:#e0475b;--ngbg:#fde6e9;--ctr:#7a5cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Hiragino Sans","Noto Sans TC",sans-serif;font-size:16px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 14px 6px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+h1 small{font-size:13px;color:var(--sub);font-weight:500}
+.speeds{display:flex;gap:6px}
+.sets,.modes{display:flex;gap:6px;margin:0 0 6px}
+.modes{margin:6px 0 0}
+.dl{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:var(--sub)}
+.dl button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;font-size:13px;color:var(--ink);flex:none}
+.sets button,.modes button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 0;font-size:13px;color:var(--ink)}
+.sets button.on{border-color:#2b6cc4;background:#e8f4ff;color:#2b6cc4;font-weight:700}
+.modes button.on{border-color:var(--ctr);background:#f3eefe;color:var(--ctr);font-weight:700}
+.speeds button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;font-size:13px;color:var(--ink);line-height:1.2}
+.speeds button b{display:block;font-size:14px}
+.speeds button.on{border-color:var(--pri);background:var(--pri2);color:#0d7a69}
+.meter{font-size:12px;color:var(--sub);margin-top:4px;display:flex;justify-content:space-between}
+details{font-size:13px;color:var(--sub);margin-top:4px}
+details select{width:100%;margin:3px 0 6px;padding:5px;border-radius:8px;border:1px solid var(--line);font-size:14px}
+main{padding:12px 14px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(120,80,60,.07);margin-bottom:12px}
+.tag{display:inline-block;background:var(--pri2);color:#0d7a69;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
+.qno{font-size:22px;font-weight:700;margin:6px 0 2px}
+.hint{font-size:13px;color:var(--sub)}
+.ctrl{display:flex;gap:8px;margin:12px 0}
+.ctrl button{flex:1;border:none;border-radius:14px;padding:12px 0;font-size:16px;font-weight:600}
+.play{background:var(--pri);color:#fff}
+.stop{background:#eee;color:var(--ink)}
+.peek{background:#f3eefe;color:var(--ctr)}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices.row{flex-direction:row}
+.choices button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;font-size:17px;text-align:left;color:var(--ink)}
+.choices.row button{flex:1;text-align:center;font-size:20px;font-weight:700}
+.choices button .n{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--pri2);color:#0d7a69;font-size:13px;text-align:center;line-height:24px;margin-right:8px;font-weight:700}
+.choices button.ok{border-color:var(--ok);background:var(--okbg)}
+.choices button.ng{border-color:var(--ng);background:var(--ngbg)}
+.choices button:disabled{color:var(--ink);opacity:1}
+.res{font-weight:700;font-size:17px;margin:12px 0 4px}
+.res.ok{color:var(--ok)}.res.ng{color:var(--ng)}
+.script{margin-top:8px}
+.ln{display:flex;gap:8px;padding:8px 0;border-top:1px dashed var(--line);align-items:flex-start}
+.ln .who{flex:none;width:26px;height:26px;border-radius:50%;font-size:12px;text-align:center;line-height:26px;font-weight:700;margin-top:2px}
+.who.M{background:#dcecff;color:#2b6cc4}.who.F{background:#ffe0ec;color:#c43b72}.who.N{background:#eee;color:#666}
+.ln .tx{flex:1}
+.ln .ja{font-size:17px}
+.ln .zh{font-size:13px;color:var(--sub)}
+.ln button{flex:none;border:none;background:var(--pri2);color:#0d7a69;border-radius:50%;width:34px;height:34px;font-size:14px}
+.ln.speaking{background:#ecfaf5}
+.ctr{color:var(--ctr);font-weight:700;border-bottom:2px solid #d8ccff}
+.ctr small{font-weight:500;font-size:11px;margin-left:2px}
+.exp{background:#f4fbf8;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.exp b{color:#0d7a69}
+.nav{display:flex;gap:8px}
+.nav button{flex:1;border:none;border-radius:14px;padding:12px 0;font-size:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:10px}
+.grid button{border:none;border-radius:8px;padding:7px 0;font-size:13px;background:#fff;color:var(--ink)}
+.grid button.cur{outline:2px solid var(--pri)}
+.grid button.ok{background:var(--okbg);color:var(--ok)}
+.grid button.ng{background:var(--ngbg);color:var(--ng)}
+.score{font-size:14px;color:var(--sub);display:flex;justify-content:space-between;margin-top:10px}
+.score button{border:none;background:none;color:var(--sub);text-decoration:underline;font-size:13px}
+.warn{background:var(--ngbg);color:var(--ng);padding:10px;border-radius:10px;font-size:14px;display:none;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span><a href="./" style="text-decoration:none;font-size:14px;color:var(--sub);margin-right:6px">← 文法小卡</a>🎧 聽力練習</span> <small id="hdrScore"></small></h1>
+  <div class="sets" id="sets"></div>
+  <div class="speeds" id="speeds"></div>
+  <div class="modes" id="modes"></div>
+  <div class="dl"><button id="dlBtn">⬇️ 下載音檔（離線用）</button><span id="dlMsg"></span></div>
+  <div class="meter"><span id="meter">實測語速：尚未播放</span><span>N3 考試 ≈ 6.15 拍/秒　<a href="#" id="resetSpeed" style="color:var(--sub)">重設語速</a></span></div>
+  <details>
+    <summary>手機語音設定（只影響「手機語音」模式）</summary>
+    旁白<select id="vN"></select>
+    男聲<select id="vM"></select>
+    女聲<select id="vF"></select>
+    <div>建議 iPhone 到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 日文」下載「增強版／高品質」語音，聽起來比較自然。</div>
+  </details>
+</header>
+<main>
+  <div class="warn" id="warn">這個瀏覽器不支援語音朗讀，請改用 iPhone Safari 或電腦 Chrome。</div>
+  <div class="card" id="qcard"></div>
+  <div class="nav"><button id="prev">← 上一題</button><button id="next">下一題 →</button></div>
+  <div class="card" style="margin-top:12px">
+    <div class="grid" id="grid"></div>
+    <div class="score"><span id="score"></span><button id="reset">清除作答紀錄</button></div>
+  </div>
+  <div style="font-size:11px;color:var(--sub);text-align:center;margin:8px 0 20px">題目為原創，音檔為 AI 合成（Microsoft Edge 朗讀：Nanami／Keita）。真人錄音請以教材附音檔為主。</div>
+</main>
+<script>
+const SETS = [{"name": "第1回", "qs": [{"type": 1, "answer": 2, "explain": "順序是：①加表 → ②給課長看 →（之後才）③寄給部長。<BR>「表を入れたら、すぐ課長のところに持っていきます」：用「〜たら」表示先做 A、再做 B，所以現在要先做的是「表を入れる」。<BR>「〜ておく」（送っておいてください）是事先做好；但部長那邊要等課長看完之後，不是現在。<BR>會議室完全沒有提到。", "no": {"s": "N", "t": "1番。", "h": "1番。", "z": "", "m": 4, "a": "audio/4b7802fcaa87.mp3", "nm": 7.58}, "intro": {"s": "N", "t": "会社で男の人と女の人が話しています。男の人はこのあと、まず何をしますか。", "h": "会社で男の人と女の人が話しています。男の人はこのあと、まず何をしますか。", "z": "", "m": 45, "a": "audio/e369032cde40.mp3", "nm": 6.63}, "lines": [{"s": "F", "t": "山本さん、来週の会議の資料、できましたか。", "h": "山本さん、来週の会議の資料、できましたか。", "z": "山本先生，下週會議的資料完成了嗎？", "m": 24, "a": "audio/45dce485881e.mp3", "nm": 7.35}, {"s": "M", "t": "はい、だいたいできました。あとは表をひとつ入れるだけです。", "h": "はい、だいたいできました。あとは表をひとつ入れるだけです。", "z": "是的，大致完成了。只剩下加一張表。", "m": 27, "a": "audio/83c307db8ac1.mp3", "nm": 6.7}, {"s": "F", "t": "そうですか。じゃ、それが終わったら、部長に送っておいてください。", "h": "そうですか。じゃ、それが終わったら、部長に送っておいてください。", "z": "這樣啊。那完成之後，請先寄給部長。", "m": 29, "a": "audio/04de61aa0f52.mp3", "nm": 5.92}, {"s": "M", "t": "部長にですか。課長に見てもらってからのほうがいいと思うんですが。", "h": "部長にですか。課長に見てもらってからのほうがいいと思うんですが。", "z": "寄給部長嗎？我覺得先請課長看過比較好。", "m": 33, "a": "audio/b2eba4f868ec.mp3", "nm": 8.09}, {"s": "F", "t": "ああ、そうですね。課長は今日、午後から外出なので、先に見てもらいましょう。", "h": "ああ、そうですね。課長は今日、午後から外出なので、先に見てもらいましょう。", "z": "啊，也對。課長今天下午要外出，那就先請他看吧。", "m": 35, "a": "audio/9bfa4c2adcc1.mp3", "nm": 5.72}, {"s": "M", "t": "わかりました。じゃ、表を入れたら、すぐ課長のところに持っていきます。", "h": "わかりました。じゃ、表を入れたら、すぐ課長のところに持っていきます。", "z": "好的。那我加好表之後，馬上拿去課長那裡。", "m": 31, "a": "audio/fc3c321b00b0.mp3", "nm": 6.24}], "question": {"s": "N", "t": "男の人はこのあと、まず何をしますか。", "h": "男の人はこのあと、まず何をしますか。", "z": "", "m": 20, "a": "audio/8b2602d62a5c.mp3", "nm": 6.83}, "choices": ["部長に資料を送る", "課長に資料を見てもらう", "資料に表を入れる", "会議室を予約する"], "opts": null}, {"type": 1, "answer": 1, "explain": "行李箱：男生說可以借哥哥的，女生回「それなら買わなくていいね」→ 不用買。<BR>防曬乳：女生說「もう少ないんだった」（想起來快沒了），並說「帰りに寄って買ってくる」→ 要買。<BR>「〜ばいい」是「只要…就好」的建議（借りればいいよ）。", "no": {"s": "N", "t": "2番。", "h": "2番。", "z": "", "m": 3, "a": "audio/9ddac3fc0755.mp3", "nm": 6.0}, "intro": {"s": "N", "t": "旅行の前に、女の人と男の人が話しています。女の人はこのあと、何を買いますか。", "h": "旅行の前に、女の人と男の人が話しています。女の人はこのあと、何を買いますか。", "z": "", "m": 47, "a": "audio/a4dbce243cdf.mp3", "nm": 6.64}, "lines": [{"s": "M", "t": "来週の旅行、準備はできた？", "h": "来週の旅行、準備はできた？", "z": "下週的旅行，準備好了嗎？", "m": 15, "a": "audio/ef805da6bedd.mp3", "nm": 7.53}, {"s": "F", "t": "だいたいね。でも、スーツケースが小さいかもしれなくて、新しいのを買おうか迷ってるの。", "h": "だいたいね。でも、スーツケースが小さいかもしれなくて、新しいのを買おうか<span class=\"ctr\">迷ってる<small>＝迷っている</small></span>の。", "z": "差不多了。不過行李箱可能太小，我還在猶豫要不要買新的。", "m": 42, "a": "audio/1a80c277d68b.mp3", "nm": 6.32}, {"s": "M", "t": "兄が使ってないスーツケースがあるから、借りればいいよ。", "h": "兄が<span class=\"ctr\">使ってない<small>＝使っていない</small></span>スーツケースがあるから、借りればいいよ。", "z": "我哥有一個沒在用的行李箱，借他的就好了。", "m": 27, "a": "audio/c8495ff3e0f9.mp3", "nm": 8.93}, {"s": "F", "t": "ほんと？助かる。それなら買わなくていいね。あ、でも日焼け止めがもう少ないんだった。", "h": "ほんと？助かる。それなら買わなくていいね。あ、でも日焼け止めがもう少ないんだった。", "z": "真的嗎？太好了。那就不用買了。啊，不過防曬乳快用完了。", "m": 38, "a": "audio/c9d89b5a4ba0.mp3", "nm": 4.96}, {"s": "M", "t": "それはドラッグストアで買えるね。", "h": "それはドラッグストアで買えるね。", "z": "那個藥妝店買得到。", "m": 15, "a": "audio/bfe2c3e1c11a.mp3", "nm": 9.77}, {"s": "F", "t": "うん、帰りに寄って買ってくる。", "h": "うん、帰りに寄って買ってくる。", "z": "嗯，回家時順路去買。", "m": 14, "a": "audio/ced649e6d994.mp3", "nm": 7.29}], "question": {"s": "N", "t": "女の人はこのあと、何を買いますか。", "h": "女の人はこのあと、何を買いますか。", "z": "", "m": 19, "a": "audio/21415d0cb46b.mp3", "nm": 7.2}, "choices": ["スーツケース", "日焼け止め", "スーツケースと日焼け止め", "何も買わない"], "opts": null}, {"type": 1, "answer": 0, "explain": "關鍵是「その前に」＝在那之前。男生本來要跟女生一樣去圖書館，但說「その前に先生にメールで確認しておく」，所以第一件事是寄信給老師。<BR>寫報告是明天晚上的事；報告還沒寫完，不可能現在提交。<BR>「〜しか…ない」（半分しか書いてない）＝只有…，強調少。", "no": {"s": "N", "t": "3番。", "h": "3番。", "z": "", "m": 4, "a": "audio/e2f4c1f67f4d.mp3", "nm": 7.58}, "intro": {"s": "N", "t": "大学で女の学生と男の学生が話しています。男の学生はこのあと、まず何をしますか。", "h": "大学で女の学生と男の学生が話しています。男の学生はこのあと、まず何をしますか。", "z": "", "m": 52, "a": "audio/327562178bec.mp3", "nm": 6.81}, "lines": [{"s": "F", "t": "田中君、経済のレポート、もう出した？", "h": "田中君、経済のレポート、もう出した？", "z": "田中同學，經濟的報告交了嗎？", "m": 19, "a": "audio/40a65f7b87bc.mp3", "nm": 6.49}, {"s": "M", "t": "まだ。締め切りは金曜日だよね。", "h": "まだ。締め切りは金曜日だよね。", "z": "還沒。截止日是星期五對吧？", "m": 15, "a": "audio/10268a546c58.mp3", "nm": 6.19}, {"s": "F", "t": "それが、先生が昨日、木曜日に変更するって言ったの。", "h": "それが、先生が昨日、木曜日に変更するって言ったの。", "z": "其實，老師昨天說改成星期四了。", "m": 29, "a": "audio/75b4c6a6d853.mp3", "nm": 7.11}, {"s": "M", "t": "え、そうなの？知らなかった。まだ半分しか書いてないんだ。", "h": "え、そうなの？知らなかった。まだ半分しか書いてないんだ。", "z": "咦，是嗎？我不知道。我才寫了一半而已。", "m": 26, "a": "audio/57174366bd98.mp3", "nm": 5.5}, {"s": "F", "t": "私も。とりあえず今日は図書館で資料を探して、明日の夜に書くつもり。", "h": "私も。とりあえず今日は図書館で資料を探して、明日の夜に書くつもり。", "z": "我也是。總之今天先去圖書館找資料，打算明天晚上寫。", "m": 39, "a": "audio/4ab9d027c5e1.mp3", "nm": 6.8}, {"s": "M", "t": "じゃ、僕もそうしよう。あ、でも、その前に先生にメールで確認しておくよ。本当に変わったのか心配だから。", "h": "じゃ、僕もそうしよう。あ、でも、その前に先生にメールで確認しておくよ。本当に変わったのか心配だから。", "z": "那我也這樣做。啊，不過在那之前，我先寄信跟老師確認一下。擔心是不是真的改了。", "m": 53, "a": "audio/bde50080ed1b.mp3", "nm": 6.36}], "question": {"s": "N", "t": "男の学生はこのあと、まず何をしますか。", "h": "男の学生はこのあと、まず何をしますか。", "z": "", "m": 22, "a": "audio/c3f6a8507f52.mp3", "nm": 7.0}, "choices": ["先生にメールを送る", "図書館で資料を探す", "レポートを書く", "レポートを提出する"], "opts": null}, {"type": 1, "answer": 3, "explain": "男生說「今から干すよ」，但女生馬上說「その前に」（在那之前）請他先倒垃圾，他答應了。所以順序是：倒垃圾 → 晾衣服。<BR>「〜てくれない？」是請求（可以幫我…嗎？）。<BR>「急いで行ってくる」＝去了就回來。", "no": {"s": "N", "t": "4番。", "h": "4番。", "z": "", "m": 4, "a": "audio/8449656f6073.mp3", "nm": 7.58}, "intro": {"s": "N", "t": "家で男の人と女の人が話しています。男の人はこのあと、まず何をしますか。", "h": "家で男の人と女の人が話しています。男の人はこのあと、まず何をしますか。", "z": "", "m": 44, "a": "audio/016ed9e084ef.mp3", "nm": 6.59}, "lines": [{"s": "F", "t": "ただいま。あれ、洗濯物、まだ干してないの？", "h": "ただいま。あれ、洗濯物、まだ<span class=\"ctr\">干してない<small>＝干していない</small></span>の？", "z": "我回來了。咦，衣服還沒晾嗎？", "m": 20, "a": "audio/8d4042431ffc.mp3", "nm": 4.96}, {"s": "M", "t": "ごめん、さっき雨が降りそうだったから、やめたんだ。", "h": "ごめん、さっき雨が降りそうだったから、やめたんだ。", "z": "抱歉，剛才好像要下雨，所以就先不晾了。", "m": 23, "a": "audio/11a8ae09913d.mp3", "nm": 7.21}, {"s": "F", "t": "今は晴れてるよ。それに、天気予報では夜まで降らないって。", "h": "今は晴れてるよ。それに、天気予報では夜まで降らないって。", "z": "現在放晴了喔。而且氣象預報說到晚上都不會下。", "m": 29, "a": "audio/02152a41c753.mp3", "nm": 6.01}, {"s": "M", "t": "そうか。じゃ、今から干すよ。", "h": "そうか。じゃ、今から干すよ。", "z": "這樣啊。那我現在就去晾。", "m": 11, "a": "audio/1534316d4c47.mp3", "nm": 4.32}, {"s": "F", "t": "お願い。あ、その前に、玄関のごみを出してきてくれない？もうすぐ収集車が来る時間なの。", "h": "お願い。あ、その前に、玄関のごみを出してきてくれない？もうすぐ収集車が来る時間なの。", "z": "麻煩你了。啊，在那之前，可以先去把玄關的垃圾拿出去嗎？垃圾車差不多要來了。", "m": 44, "a": "audio/291b5f7267a9.mp3", "nm": 5.75}, {"s": "M", "t": "わかった。急いで行ってくる。", "h": "わかった。急いで行ってくる。", "z": "好，我趕快去。", "m": 13, "a": "audio/1282c602acf6.mp3", "nm": 6.16}], "question": {"s": "N", "t": "男の人はこのあと、まず何をしますか。", "h": "男の人はこのあと、まず何をしますか。", "z": "", "m": 20, "a": "audio/8b2602d62a5c.mp3", "nm": 6.83}, "choices": ["洗濯物を干す", "夕飯を作る", "天気予報を見る", "ごみを出す"], "opts": null}, {"type": 1, "answer": 1, "explain": "收據忘在家，但店員說有信用卡也可以，所以不用回家拿。<BR>男生說「カードをお見せします。そのあとで、新しいサイズを探します」→ 第一件事是出示卡片，找新尺寸是之後。<BR>「忘れてきてしまいました」：「〜てしまう」表示不小心做了／遺憾；「〜てくる」是忘了帶來。", "no": {"s": "N", "t": "5番。", "h": "5番。", "z": "", "m": 3, "a": "audio/e2e8c312f7a1.mp3", "nm": 6.0}, "intro": {"s": "N", "t": "店で店員と男の人が話しています。男の人はこのあと、まず何をしますか。", "h": "店で店員と男の人が話しています。男の人はこのあと、まず何をしますか。", "z": "", "m": 42, "a": "audio/cca7fb5c3098.mp3", "nm": 6.6}, "lines": [{"s": "M", "t": "すみません、このシャツ、昨日買ったんですが、サイズが合わなくて。交換できますか。", "h": "すみません、このシャツ、昨日買ったんですが、サイズが合わなくて。交換できますか。", "z": "不好意思，這件襯衫是昨天買的，尺寸不合。可以換嗎？", "m": 37, "a": "audio/427f420707fc.mp3", "nm": 6.27}, {"s": "F", "t": "はい、できますよ。レシートはお持ちですか。", "h": "はい、できますよ。レシートはお持ちですか。", "z": "可以的。請問有帶收據嗎？", "m": 18, "a": "audio/be1f91e2bdd7.mp3", "nm": 5.21}, {"s": "M", "t": "あ、レシート、家に忘れてきてしまいました。", "h": "あ、レシート、家に忘れてきてしまいました。", "z": "啊，收據我忘在家裡了。", "m": 20, "a": "audio/bcc47266582b.mp3", "nm": 7.0}, {"s": "F", "t": "そうですか。クレジットカードでのお支払いでしたら、そのカードを見せていただければ大丈夫ですよ。", "h": "そうですか。クレジットカードでのお支払いでしたら、そのカードを見せていただければ大丈夫ですよ。", "z": "這樣啊。如果是用信用卡付款的話，只要出示那張卡就可以了。", "m": 47, "a": "audio/11df71e48b93.mp3", "nm": 7.23}, {"s": "M", "t": "カードなら持っています。じゃ、カードをお見せします。そのあとで、新しいサイズを探します。", "h": "カードなら持っています。じゃ、カードをお見せします。そのあとで、新しいサイズを探します。", "z": "卡的話我有帶。那我出示卡片。之後再找新的尺寸。", "m": 41, "a": "audio/62523783da1d.mp3", "nm": 5.95}], "question": {"s": "N", "t": "男の人はこのあと、まず何をしますか。", "h": "男の人はこのあと、まず何をしますか。", "z": "", "m": 20, "a": "audio/8b2602d62a5c.mp3", "nm": 6.83}, "choices": ["レシートを取りに帰る", "カードを見せる", "新しいシャツを探す", "シャツを買う"], "opts": null}, {"type": 2, "answer": 1, "explain": "男生猜是睡過頭，女生否定：「ちゃんと七時に起きた」。<BR>真正原因：路上發現忘了帶錢包，回去拿，所以趕不上電車。<BR>電車沒有停駛，只是錯過、要多等二十分鐘。<BR>「〜に気づく」＝發現；「〜も」（二十分も）＝強調久。", "no": {"s": "N", "t": "6番。", "h": "6番。", "z": "", "m": 4, "a": "audio/10b182192cf4.mp3", "nm": 6.94}, "intro": {"s": "N", "t": "会社で男の人と女の人が話しています。女の人はどうして遅れましたか。", "h": "会社で男の人と女の人が話しています。女の人はどうして遅れましたか。", "z": "", "m": 43, "a": "audio/4f6a1c688cb0.mp3", "nm": 7.22}, "lines": [{"s": "M", "t": "山田さん、遅かったですね。寝坊ですか。", "h": "山田さん、遅かったですね。寝坊ですか。", "z": "山田小姐，妳比較晚到呢。是睡過頭了嗎？", "m": 19, "a": "audio/af2e196c6e64.mp3", "nm": 5.95}, {"s": "F", "t": "いえ、ちゃんと七時に起きたんです。でも、駅に行く途中で財布を忘れたことに気づいて、取りに戻ったんです。", "h": "いえ、ちゃんと七時に起きたんです。でも、駅に行く途中で財布を忘れたことに気づいて、取りに戻ったんです。", "z": "不是，我七點就好好起床了。但在去車站的路上發現忘了帶錢包，就回去拿了。", "m": 51, "a": "audio/7490be22f6de.mp3", "nm": 6.36}, {"s": "M", "t": "それで電車に間に合わなかったんですか。", "h": "それで電車に間に合わなかったんですか。", "z": "所以沒趕上電車嗎？", "m": 19, "a": "audio/b68321cffbcf.mp3", "nm": 10.28}, {"s": "F", "t": "ええ。次の電車まで二十分も待たなければなりませんでした。", "h": "ええ。次の電車まで二十分も待たなければなりませんでした。", "z": "對。到下一班電車還得等二十分鐘之久。", "m": 30, "a": "audio/8a262be26e9b.mp3", "nm": 6.91}], "question": {"s": "N", "t": "女の人はどうして遅れましたか。", "h": "女の人はどうして遅れましたか。", "z": "", "m": 18, "a": "audio/98621c97eef2.mp3", "nm": 8.62}, "choices": ["寝坊したから", "財布を取りに戻ったから", "電車が止まったから", "道に迷ったから"], "opts": null}, {"type": 2, "answer": 3, "explain": "女生猜是太貴，男生說「値段はそんなに気にならなかった」→ 不是價錢。<BR>理由是店員說「電池を交換すればまだまだ使える」，所以只換電池。<BR>「〜ば」（交換すれば）＝只要…就…。<BR>「〜と言われた」是被動：被店員說了。", "no": {"s": "N", "t": "7番。", "h": "7番。", "z": "", "m": 4, "a": "audio/a120acb82b76.mp3", "nm": 7.25}, "intro": {"s": "N", "t": "男の人と女の人が話しています。男の人はどうして新しいスマホを買いませんでしたか。", "h": "男の人と女の人が話しています。男の人はどうして新しいスマホを買いませんでしたか。", "z": "", "m": 50, "a": "audio/22c1161e29cb.mp3", "nm": 7.52}, "lines": [{"s": "F", "t": "新しいスマホ、買うんじゃなかったの？", "h": "新しいスマホ、買うんじゃなかったの？", "z": "你不是要買新手機的嗎？", "m": 17, "a": "audio/219e76b4fc99.mp3", "nm": 7.23}, {"s": "M", "t": "うん、最初は買うつもりだったんだけど、やめたんだ。", "h": "うん、最初は買うつもりだったんだけど、やめたんだ。", "z": "嗯，一開始是打算買，但後來不買了。", "m": 23, "a": "audio/a4ac400672a7.mp3", "nm": 7.37}, {"s": "F", "t": "高かったから？", "h": "高かったから？", "z": "因為太貴嗎？", "m": 6, "a": "audio/e63cc4e16aed.mp3", "nm": 6.41}, {"s": "M", "t": "値段はそんなに気にならなかったんだけど、今のやつ、電池を交換すればまだまだ使えるって、店の人に言われて。", "h": "値段はそんなに気にならなかったんだけど、今のやつ、電池を交換すればまだまだ使えるって、店の人に言われて。", "z": "價錢倒不是很在意，但店員說現在這支只要換電池，還可以繼續用很久。", "m": 56, "a": "audio/67acff93fd97.mp3", "nm": 8.02}, {"s": "F", "t": "へえ、それなら交換のほうが安いね。", "h": "へえ、それなら交換のほうが安いね。", "z": "是喔，那換電池比較便宜呢。", "m": 18, "a": "audio/0c6344c91272.mp3", "nm": 7.08}, {"s": "M", "t": "そう。だから交換だけにしたんだ。", "h": "そう。だから交換だけにしたんだ。", "z": "對。所以我只換電池。", "m": 16, "a": "audio/cdef4b4a8e82.mp3", "nm": 6.47}], "question": {"s": "N", "t": "男の人はどうして新しいスマホを買いませんでしたか。", "h": "男の人はどうして新しいスマホを買いませんでしたか。", "z": "", "m": 29, "a": "audio/528da7526024.mp3", "nm": 8.76}, "choices": ["値段が高かったから", "店の人が親切じゃなかったから", "新しいスマホは電池が短いから", "電池を交換すれば使えるから"], "opts": null}, {"type": 2, "answer": 0, "explain": "寺廟、食物都被稱讚，但男生問「食べ物？」，女生說「ううん、実は〜宿が一番よかった」。「実は」後面才是重點。<BR>庭院是從旅館房間看到的，是旅館好的原因之一，不是答案。<BR>聽力提醒：被問「是不是 A？」→ 回答「ううん」就是否定。", "no": {"s": "N", "t": "8番。", "h": "8番。", "z": "", "m": 4, "a": "audio/d72b6ad5429f.mp3", "nm": 7.25}, "intro": {"s": "N", "t": "女の人と男の人が旅行の話をしています。女の人は、京都旅行でどこがいちばんよかったと言っていますか。", "h": "女の人と男の人が旅行の話をしています。女の人は、京都旅行でどこがいちばんよかったと言っていますか。", "z": "", "m": 60, "a": "audio/ddbd80e16831.mp3", "nm": 7.33}, "lines": [{"s": "M", "t": "先週の京都旅行、どうだった？", "h": "先週の京都旅行、どうだった？", "z": "上週的京都旅行怎麼樣？", "m": 16, "a": "audio/daf7f30c01db.mp3", "nm": 7.41}, {"s": "F", "t": "すごくよかったよ。お寺もきれいだったし、食べ物もおいしかった。", "h": "すごくよかったよ。お寺もきれいだったし、食べ物もおいしかった。", "z": "超棒的。寺廟很漂亮，食物也好吃。", "m": 30, "a": "audio/4588f9c6c7e8.mp3", "nm": 6.25}, {"s": "M", "t": "じゃ、一番よかったのは食べ物？", "h": "じゃ、一番よかったのは食べ物？", "z": "那最棒的是食物嗎？", "m": 15, "a": "audio/ffa587aa487d.mp3", "nm": 7.44}, {"s": "F", "t": "ううん、実は泊まった宿が一番よかったの。古い建物なんだけど、部屋から庭が見えて、夜は静かで、本当にゆっくりできたの。", "h": "ううん、実は泊まった宿が一番よかったの。古い建物なんだけど、部屋から庭が見えて、夜は静かで、本当にゆっくりできたの。", "z": "不是，其實是住的旅館最棒。雖然是老房子，但從房間看得到庭院，晚上很安靜，真的能好好放鬆。", "m": 64, "a": "audio/e0bf429d2f4f.mp3", "nm": 6.52}, {"s": "M", "t": "いいなあ。今度行ってみようかな。", "h": "いいなあ。今度行ってみようかな。", "z": "真好。下次我也去看看好了。", "m": 15, "a": "audio/47be2f2490d2.mp3", "nm": 6.44}], "question": {"s": "N", "t": "女の人は、京都旅行でどこがいちばんよかったと言っていますか。", "h": "女の人は、京都旅行でどこがいちばんよかったと言っていますか。", "z": "", "m": 33, "a": "audio/7ffbc5be9ac8.mp3", "nm": 7.95}, "choices": ["泊まった宿", "お寺", "食べ物", "庭"], "opts": null}, {"type": 2, "answer": 2, "explain": "女生問「今日ですか」，男生回「いえ、出張は明日から」→ 不是今天出差。<BR>理由是今晚要準備出差：「今夜中に準備しなきゃいけない」。<BR>「なきゃ」＝「なければ」的口語縮約。<BR>「〜ことになる」：表示（非自己決定的）決定，如「出張に行くことになった」＝被安排要去出差。", "no": {"s": "N", "t": "9番。", "h": "9番。", "z": "", "m": 4, "a": "audio/1da8913d12c3.mp3", "nm": 8.33}, "intro": {"s": "N", "t": "会社で女の人と男の人が話しています。男の人はどうして今日の飲み会に行けませんか。", "h": "会社で女の人と男の人が話しています。男の人はどうして今日の飲み会に行けませんか。", "z": "", "m": 50, "a": "audio/28e495647f4f.mp3", "nm": 7.36}, "lines": [{"s": "F", "t": "今日の飲み会、来られますか。", "h": "今日の飲み会、来られますか。", "z": "今天的聚餐，你能來嗎？", "m": 13, "a": "audio/7ed69aebc043.mp3", "nm": 6.77}, {"s": "M", "t": "それが、急に出張に行くことになって。", "h": "それが、急に出張に行くことになって。", "z": "其實，突然要出差了。", "m": 19, "a": "audio/02ed72235abe.mp3", "nm": 8.16}, {"s": "F", "t": "えっ、今日ですか。", "h": "えっ、今日ですか。", "z": "咦，今天嗎？", "m": 7, "a": "audio/22e0d39ff94f.mp3", "nm": 6.21}, {"s": "M", "t": "いえ、出張は明日からなんですけど、今夜中に準備しなきゃいけないんです。", "h": "いえ、出張は明日からなんですけど、今夜中に<span class=\"ctr\">準備しなきゃ<small>＝準備しなければ</small></span>いけないんです。", "z": "不是，出差是明天開始，但今晚之內必須準備好。", "m": 37, "a": "audio/7c9c6caa31fb.mp3", "nm": 8.07}, {"s": "F", "t": "そうですか。大変ですね。また今度行きましょう。", "h": "そうですか。大変ですね。また今度行きましょう。", "z": "這樣啊。真辛苦。下次再去吧。", "m": 22, "a": "audio/29e1e66e0b07.mp3", "nm": 4.88}], "question": {"s": "N", "t": "男の人はどうして飲み会に行けませんか。", "h": "男の人はどうして飲み会に行けませんか。", "z": "", "m": 22, "a": "audio/46d643386aa7.mp3", "nm": 8.49}, "choices": ["今日出張に行くから", "体の調子が悪いから", "明日の出張の準備があるから", "部長に呼ばれたから"], "opts": null}, {"type": 2, "answer": 2, "explain": "老師猜是選課方法，學生說「いえ、それはもう決めた」→ 已經決定了。<BR>真正的煩惱是「アルバイトと授業の時間が重なりそう」（打工和上課時間好像重疊）。<BR>沒有提到要辭職，也沒有提到和店長的關係，只是「問問店長能不能調時間」。<BR>「〜そう」（重なりそう）＝看起來快要…（樣態）。", "no": {"s": "N", "t": "10番。", "h": "10番。", "z": "", "m": 4, "a": "audio/06d21f23ec6c.mp3", "nm": 7.94}, "intro": {"s": "N", "t": "大学で先生と男の学生が話しています。男の学生は何について相談に来ましたか。", "h": "大学で先生と男の学生が話しています。男の学生は何について相談に来ましたか。", "z": "", "m": 51, "a": "audio/1c2fbf4d5bc5.mp3", "nm": 7.33}, "lines": [{"s": "F", "t": "佐藤さん、今日はどうしましたか。", "h": "佐藤さん、今日はどうしましたか。", "z": "佐藤同學，今天怎麼了？", "m": 17, "a": "audio/863e298794ad.mp3", "nm": 7.96}, {"s": "M", "t": "先生、実は、来学期の授業のことで相談したくて。", "h": "先生、実は、来学期の授業のことで相談したくて。", "z": "老師，其實我想跟您商量下學期課程的事。", "m": 28, "a": "audio/0fae8ce56414.mp3", "nm": 7.43}, {"s": "F", "t": "授業の選び方ですか。", "h": "授業の選び方ですか。", "z": "是怎麼選課嗎？", "m": 12, "a": "audio/2f1c62599cd3.mp3", "nm": 7.94}, {"s": "M", "t": "いえ、それはもう決めたんですが、アルバイトと授業の時間が重なりそうで、どうしたらいいか迷っているんです。", "h": "いえ、それはもう決めたんですが、アルバイトと授業の時間が重なりそうで、どうしたらいいか迷っているんです。", "z": "不是，選課我已經決定了，但打工和上課的時間好像會重疊，不知道該怎麼辦才好。", "m": 52, "a": "audio/0efb27ba52b3.mp3", "nm": 8.08}, {"s": "F", "t": "なるほど。アルバイトの時間を変えてもらうことはできないんですか。", "h": "なるほど。アルバイトの時間を変えてもらうことはできないんですか。", "z": "原來如此。能不能請對方調整打工的時間呢？", "m": 31, "a": "audio/cf5c353f6c4f.mp3", "nm": 7.02}, {"s": "M", "t": "店長に聞いてみます。", "h": "店長に聞いてみます。", "z": "我去問問店長。", "m": 11, "a": "audio/79c7487e60d2.mp3", "nm": 9.75}], "question": {"s": "N", "t": "男の学生は何について相談に来ましたか。", "h": "男の学生は何について相談に来ましたか。", "z": "", "m": 25, "a": "audio/754ceb1800e1.mp3", "nm": 8.01}, "choices": ["授業の選び方", "アルバイトをやめること", "アルバイトと授業の時間", "店長との関係"], "opts": null}, {"type": 3, "answer": 3, "explain": "重點在「遠足は水曜日に変更することにしました」：因為週二可能下雨，改到週三。<BR>便當、飲料「予定どおり」（照原定）→ 沒變；「行く場所は変わりません」→ 地點沒變；只是改期，並沒有取消。<BR>概要理解要抓「整段話最想說的事」，細節（預報、講義）只是補充。", "no": {"s": "N", "t": "11番。", "h": "11番。", "z": "", "m": 6, "a": "audio/cf7cc9df0404.mp3", "nm": 8.06}, "intro": {"s": "N", "t": "学校の先生が、生徒に話しています。", "h": "学校の先生が、生徒に話しています。", "z": "", "m": 21, "a": "audio/dbfb0654f9c6.mp3", "nm": 7.35}, "lines": [{"s": "F", "t": "皆さん、来週の遠足についてお知らせします。天気予報によると、来週の火曜日は雨が降る可能性が高いそうです。そのため、遠足は水曜日に変更することにしました。お弁当と飲み物は、予定どおり自分で持ってきてください。行く場所は変わりません。詳しいことは、今日配るプリントに書いてありますので、家に帰ったら必ず読んでください。", "h": "皆さん、来週の遠足についてお知らせします。天気予報によると、来週の火曜日は雨が降る可能性が高いそうです。そのため、遠足は水曜日に変更することにしました。お弁当と飲み物は、予定どおり自分で持ってきてください。行く場所は変わりません。詳しいことは、今日配るプリントに書いてありますので、家に帰ったら必ず読んでください。", "z": "各位同學，通知下週遠足的事。根據天氣預報，下週二下雨的可能性很高。因此我們決定把遠足改到星期三。便當和飲料照原定計畫請自己帶來。去的地方不變。詳細內容寫在今天發的講義上，回家後請務必閱讀。", "m": 176, "a": "audio/f0e3f2bf85fe.mp3", "nm": 6.56}], "question": {"s": "N", "t": "先生は何について話していますか。", "h": "先生は何について話していますか。", "z": "", "m": 19, "a": "audio/2e650b6d932f.mp3", "nm": 8.08}, "choices": null, "opts": [{"s": "N", "t": "遠足の持ち物が変わったこと", "h": "遠足の持ち物が変わったこと", "z": "遠足要帶的東西改變了。", "m": 16, "a": "audio/9de28889ee08.mp3", "nm": 8.33}, {"s": "N", "t": "遠足の場所が変わったこと", "h": "遠足の場所が変わったこと", "z": "遠足的地點改變了。", "m": 14, "a": "audio/926b8631cc14.mp3", "nm": 8.22}, {"s": "N", "t": "遠足がなくなったこと", "h": "遠足がなくなったこと", "z": "遠足取消了。", "m": 12, "a": "audio/d2cf06f00ebb.mp3", "nm": 8.33}, {"s": "N", "t": "遠足の日が変わったこと", "h": "遠足の日が変わったこと", "z": "遠足的日期改變了。", "m": 14, "a": "audio/83cc10a7f71d.mp3", "nm": 8.45}]}, {"type": 3, "answer": 1, "explain": "前半說一個人住很辛苦（料理、打掃、管錢），這些只是例子。<BR>「でも」之後才是重點：發現媽媽每天煮飯有多麼值得感謝，所以想回老家道謝。<BR>「どれだけ〜か」＝多麼…。<BR>「〜つもりです」＝打算。", "no": {"s": "N", "t": "12番。", "h": "12番。", "z": "", "m": 5, "a": "audio/683839f87de9.mp3", "nm": 7.72}, "intro": {"s": "N", "t": "男の人が、会社の同僚に話しています。", "h": "男の人が、会社の同僚に話しています。", "z": "", "m": 23, "a": "audio/033e955a6b58.mp3", "nm": 7.86}, "lines": [{"s": "M", "t": "最近、一人暮らしを始めたんですが、思ったより大変です。料理も掃除も全部自分でしなければならないし、お金の管理も必要です。でも、実家にいたときは気づかなかったことが、たくさんわかりました。たとえば、母が毎日作ってくれたご飯が、どれだけありがたいものだったか、ということです。今度の休みには、母にお礼を言いに、実家に帰るつもりです。", "h": "最近、一人暮らしを始めたんですが、思ったより大変です。料理も掃除も全部自分でしなければならないし、お金の管理も必要です。でも、実家にいたときは気づかなかったことが、たくさんわかりました。たとえば、母が毎日作ってくれたご飯が、どれだけありがたいものだったか、ということです。今度の休みには、母にお礼を言いに、実家に帰るつもりです。", "z": "我最近開始一個人住，比想像中辛苦。做飯、打掃全部要自己來，還得管錢。不過，我也明白了很多住在老家時沒注意到的事。例如，媽媽每天做的飯是多麼值得感謝。這次休假，我打算回老家向媽媽道謝。", "m": 176, "a": "audio/d2713fb840f1.mp3", "nm": 6.94}], "question": {"s": "N", "t": "男の人がいちばん言いたいことは何ですか。", "h": "男の人がいちばん言いたいことは何ですか。", "z": "", "m": 23, "a": "audio/8b5dac933205.mp3", "nm": 8.71}, "choices": null, "opts": [{"s": "N", "t": "一人暮らしでは料理が大切だということ", "h": "一人暮らしでは料理が大切だということ", "z": "獨居時做菜很重要。", "m": 22, "a": "audio/34ccb7cfb164.mp3", "nm": 8.41}, {"s": "N", "t": "一人暮らしを始めて、母のありがたさがわかったこと", "h": "一人暮らしを始めて、母のありがたさがわかったこと", "z": "開始一個人住後，體會到媽媽的可貴。", "m": 26, "a": "audio/6420070ccf10.mp3", "nm": 7.32}, {"s": "N", "t": "実家に帰る方法を知りたいということ", "h": "実家に帰る方法を知りたいということ", "z": "想知道怎麼回老家。", "m": 21, "a": "audio/b17cc235c2ed.mp3", "nm": 8.33}, {"s": "N", "t": "お金の管理が難しいということ", "h": "お金の管理が難しいということ", "z": "管錢很困難。", "m": 18, "a": "audio/f6ce2e5e7f25.mp3", "nm": 8.24}]}, {"type": 4, "answer": 1, "explain": "對方已經回來上班，要關心「恢復了嗎」→「もう体の調子はいいんですか」。<BR>「お大事に」是對「現在還在生病的人」說的，用在道別時。<BR>第三句是在叫對方回家，對剛回來上班的人不太合適。", "no": {"s": "N", "t": "13番。", "h": "13番。", "z": "", "m": 6, "a": "audio/f3df88109dea.mp3", "nm": 7.81}, "intro": {"s": "N", "t": "病気で昨日休んでいた同僚が、今日会社に来ました。何と言いますか。", "h": "病気で昨日休んでいた同僚が、今日会社に来ました。何と言いますか。", "z": "", "m": 36, "a": "audio/1b661371396e.mp3", "nm": 6.58}, "lines": [], "question": null, "choices": null, "opts": [{"s": "F", "t": "お大事にしてくださいね。", "h": "お大事にしてくださいね。", "z": "請多保重。", "m": 12, "a": "audio/6876d6c3b052.mp3", "nm": 8.62}, {"s": "F", "t": "もう体の調子はいいんですか。", "h": "もう体の調子はいいんですか。", "z": "身體已經好了嗎？", "m": 16, "a": "audio/a44e95fcd710.mp3", "nm": 8.23}, {"s": "F", "t": "早く帰って休んだほうがいいですよ。", "h": "早く帰って休んだほうがいいですよ。", "z": "最好早點回家休息喔。", "m": 19, "a": "audio/26be73b7aaa9.mp3", "nm": 8.7}]}, {"type": 4, "answer": 2, "explain": "想主動幫忙，用「〜ましょうか」（要不要我幫你…？）。<BR>「持ってください」是叫對方「幫我拿」，意思相反。<BR>第二句文法不自然，「持たせてもらう」是請求許可的說法，不能這樣用。", "no": {"s": "N", "t": "14番。", "h": "14番。", "z": "", "m": 6, "a": "audio/134d967b08e1.mp3", "nm": 8.06}, "intro": {"s": "N", "t": "重い荷物を持って階段を上っている人がいます。手伝いたいです。何と言いますか。", "h": "重い荷物を持って階段を上っている人がいます。手伝いたいです。何と言いますか。", "z": "", "m": 42, "a": "audio/6e96b649692f.mp3", "nm": 6.32}, "lines": [], "question": null, "choices": null, "opts": [{"s": "M", "t": "持ってください。", "h": "持ってください。", "z": "請你拿。", "m": 7, "a": "audio/bb60b5d9b358.mp3", "nm": 9.72}, {"s": "M", "t": "持たせてもらいますか。", "h": "持たせてもらいますか。", "z": "（不自然的說法）", "m": 10, "a": "audio/1f0477415af0.mp3", "nm": 9.47}, {"s": "M", "t": "持ちましょうか。", "h": "持ちましょうか。", "z": "我幫您拿吧？", "m": 6, "a": "audio/5d693af4b929.mp3", "nm": 8.62}]}, {"type": 4, "answer": 0, "explain": "快要遲到，用「遅れそう」告知預計晚多久，並道歉。<BR>「帰るところ」是「正要回去」，跟約定無關。<BR>「十分前に着いた」是已經到了，與遲到的情況不合。<BR>「〜そう」（遅れそう）＝看起來快要…。", "no": {"s": "N", "t": "15番。", "h": "15番。", "z": "", "m": 5, "a": "audio/3f1e9428af4b.mp3", "nm": 7.72}, "intro": {"s": "N", "t": "友達との約束に遅れそうです。友達に電話をかけました。何と言いますか。", "h": "友達との約束に遅れそうです。友達に電話をかけました。何と言いますか。", "z": "", "m": 40, "a": "audio/2558d9b6515e.mp3", "nm": 6.2}, "lines": [], "question": null, "choices": null, "opts": [{"s": "F", "t": "ごめん、十分ぐらい遅れそうなんだ。", "h": "ごめん、<span class=\"ctr\">十分ぐらい<small>＝じゅっぷんぐらい</small></span>遅れそうなんだ。", "z": "抱歉，我大概會晚十分鐘左右。", "m": 18, "a": "audio/e23547bdb814.mp3", "nm": 7.5}, {"s": "F", "t": "ごめん、もう帰るところなんだ。", "h": "ごめん、もう帰るところなんだ。", "z": "抱歉，我正要回家。", "m": 14, "a": "audio/00a378ba3925.mp3", "nm": 7.38}, {"s": "F", "t": "ごめん、十分前に着いたよ。", "h": "ごめん、十分前に着いたよ。", "z": "抱歉，我十分鐘前就到了。", "m": 14, "a": "audio/7e7e1edfa821.mp3", "nm": 7.58}]}, {"type": 5, "answer": 2, "explain": "對方說「有事想拜託你」，要先問內容：「何でしょうか」（是什麼事呢？）。<BR>「お願いします」是自己要拜託對方時說的。<BR>第三句是在回答「有沒有」，對不上。", "no": {"s": "N", "t": "16番。", "h": "16番。", "z": "", "m": 6, "a": "audio/e3dfacd51656.mp3", "nm": 7.58}, "intro": null, "lines": [{"s": "F", "t": "山田さん、ちょっとお願いがあるんですが。", "h": "山田さん、ちょっとお願いがあるんですが。", "z": "山田先生，我有點事想拜託你。", "m": 19, "a": "audio/be69115bf23d.mp3", "nm": 7.76}], "question": null, "choices": null, "opts": [{"s": "M", "t": "はい、お願いします。", "h": "はい、お願いします。", "z": "好的，拜託了。", "m": 9, "a": "audio/0ae70ff267be.mp3", "nm": 6.82}, {"s": "M", "t": "いいえ、ありません。", "h": "いいえ、ありません。", "z": "不，沒有。", "m": 8, "a": "audio/758385d8a88f.mp3", "nm": 6.54}, {"s": "M", "t": "はい、何でしょうか。", "h": "はい、何でしょうか。", "z": "好的，是什麼事？", "m": 8, "a": "audio/0dbef7374c84.mp3", "nm": 6.29}]}, {"type": 5, "answer": 0, "explain": "「〜てもらえませんか」是請求（可以請你…嗎？）。答應後可以問細節：「何部ですか」。<BR>第二句的「いいえ」會變成拒絕，而且「コピーしました」對不上。<BR>第三句把立場弄反了：要印的人是聽話的人。", "no": {"s": "N", "t": "17番。", "h": "17番。", "z": "", "m": 6, "a": "audio/9cb7548857b5.mp3", "nm": 7.81}, "intro": null, "lines": [{"s": "M", "t": "すみません、この資料、コピーしておいてもらえませんか。", "h": "すみません、この資料、コピーしておいてもらえませんか。", "z": "不好意思，可以請你先把這份資料影印起來嗎？", "m": 25, "a": "audio/24ee29cb2b73.mp3", "nm": 7.18}], "question": null, "choices": null, "opts": [{"s": "F", "t": "はい、わかりました。何部ですか。", "h": "はい、わかりました。何部ですか。", "z": "好的，知道了。要印幾份？", "m": 14, "a": "audio/bafb0670ecff.mp3", "nm": 4.94}, {"s": "F", "t": "いいえ、コピーしました。", "h": "いいえ、コピーしました。", "z": "不，我印過了。", "m": 10, "a": "audio/70d5192a1303.mp3", "nm": 6.22}, {"s": "F", "t": "はい、コピーしてください。", "h": "はい、コピーしてください。", "z": "好，請你印。", "m": 11, "a": "audio/aa7df626e074.mp3", "nm": 6.84}]}, {"type": 5, "answer": 1, "explain": "問的是過去的事（見た？），回答也要用過去式：「見ちゃった」＝「見てしまった」（不小心看完了）。<BR>「見ないでください」是請對方不要看。<BR>「見てみよう」是「（接下來）來看看吧」，時間不符。", "no": {"s": "N", "t": "18番。", "h": "18番。", "z": "", "m": 6, "a": "audio/8dfb173acea1.mp3", "nm": 7.14}, "intro": null, "lines": [{"s": "F", "t": "昨日の試合、見た？", "h": "昨日の試合、見た？", "z": "昨天的比賽，你看了嗎？", "m": 9, "a": "audio/7d27d880eac3.mp3", "nm": 6.15}], "question": null, "choices": null, "opts": [{"s": "M", "t": "ううん、見ないでください。", "h": "ううん、見ないでください。", "z": "不，請不要看。", "m": 11, "a": "audio/83332b0b1465.mp3", "nm": 7.39}, {"s": "M", "t": "うん、最後まで見ちゃったよ。", "h": "うん、最後まで<span class=\"ctr\">見ちゃった<small>＝見てしまった</small></span>よ。", "z": "嗯，我從頭看到尾了耶。", "m": 12, "a": "audio/1da9a3cfa3c0.mp3", "nm": 7.14}, {"s": "M", "t": "うん、見てみよう。", "h": "うん、見てみよう。", "z": "嗯，來看看吧。", "m": 7, "a": "audio/2384194f01af.mp3", "nm": 5.83}]}, {"type": 5, "answer": 1, "explain": "「〜そうです」（行けなくなったそうです）是傳聞：聽說…。聽到新消息先表示驚訝，再問後續。<BR>第二句像是在允許對方去，不合情境。<BR>第三句說「行った」（已經去了），與「不能去了」矛盾。", "no": {"s": "N", "t": "19番。", "h": "19番。", "z": "", "m": 6, "a": "audio/842102b79a1c.mp3", "nm": 8.06}, "intro": null, "lines": [{"s": "M", "t": "来週の出張ですが、部長が行けなくなったそうです。", "h": "来週の出張ですが、部長が行けなくなったそうです。", "z": "下週的出差，聽說部長不能去了。", "m": 27, "a": "audio/c28f9960caa1.mp3", "nm": 8.59}], "question": null, "choices": null, "opts": [{"s": "F", "t": "はい、どうぞ行ってください。", "h": "はい、どうぞ行ってください。", "z": "好，請去吧。", "m": 12, "a": "audio/cb52844e7d3c.mp3", "nm": 7.25}, {"s": "F", "t": "えっ、そうなんですか。じゃ、誰が行くんでしょうね。", "h": "えっ、そうなんですか。じゃ、誰が行くんでしょうね。", "z": "咦，是這樣嗎？那會是誰去呢？", "m": 20, "a": "audio/17668a26d820.mp3", "nm": 5.24}, {"s": "F", "t": "部長は行ったそうですね。", "h": "部長は行ったそうですね。", "z": "聽說部長去了呢。", "m": 12, "a": "audio/1f76e40bf063.mp3", "nm": 8.47}]}, {"type": 5, "answer": 0, "explain": "被稱讚時先說「ありがとうございます」，再回答問題：在哪裡買的。<BR>第二句回答的是價錢，問題沒問價錢。<BR>第三句是自己誇自己的包包，不自然。", "no": {"s": "N", "t": "20番。", "h": "20番。", "z": "", "m": 5, "a": "audio/e74aaae6589f.mp3", "nm": 7.72}, "intro": null, "lines": [{"s": "F", "t": "そのかばん、素敵ですね。どこで買ったんですか。", "h": "そのかばん、素敵ですね。どこで買ったんですか。", "z": "那個包包好漂亮喔。在哪裡買的？", "m": 21, "a": "audio/4f39fe5648c9.mp3", "nm": 5.91}], "question": null, "choices": null, "opts": [{"s": "M", "t": "ありがとうございます。駅前の店で買いました。", "h": "ありがとうございます。駅前の店で買いました。", "z": "謝謝。在車站前的店買的。", "m": 23, "a": "audio/abedb5608d24.mp3", "nm": 7.05}, {"s": "M", "t": "いえ、そんなに高くないです。", "h": "いえ、そんなに高くないです。", "z": "不，沒有那麼貴。", "m": 13, "a": "audio/92afeed69e33.mp3", "nm": 7.22}, {"s": "M", "t": "はい、とても素敵だと思います。", "h": "はい、とても素敵だと思います。", "z": "是的，我覺得很漂亮。", "m": 15, "a": "audio/fc153f19ea0c.mp3", "nm": 8.01}]}]}];
+const NUMAUD = [{"s": "N", "t": "いち。", "h": "いち。", "z": "", "m": 2, "a": "audio/4f9f50fdb7b9.mp3", "nm": 6.0}, {"s": "N", "t": "に。", "h": "に。", "z": "", "m": 1, "a": "audio/456ab0971c7a.mp3", "nm": 6.0}, {"s": "N", "t": "さん。", "h": "さん。", "z": "", "m": 2, "a": "audio/e6b194b8b615.mp3", "nm": 6.0}, {"s": "N", "t": "よん。", "h": "よん。", "z": "", "m": 2, "a": "audio/0ef712fa6ac4.mp3", "nm": 6.0}];
+let setIdx = 0; try{ const v=localStorage.getItem('n3listen_set'); if(v!==null) setIdx=+v; }catch(e){}
+setIdx = Math.max(0, Math.min(setIdx, SETS.length-1));
+let DATA = SETS[setIdx].qs;
+const TYPES = {1:'問題1 課題理解',2:'問題2 ポイント理解',3:'問題3 概要理解',4:'問題4 発話表現',5:'問題5 即時応答'};
+const TYPE_HINT = {
+  1:'聽完對話，選出「接下來要做什麼」。注意最後才改口的地方。',
+  2:'先聽題目，再聽對話找「理由／重點」。',
+  3:'聽完一段話，再聽問題和選項，選出「整段話在說什麼」。選項只用聽的。',
+  4:'聽情境說明，選出這時候該說的話。選項只用聽的。',
+  5:'聽一句話，選出最適當的回應。選項只用聽的。'
+};
+const SPEEDS = [{k:'慢',v:4.5},{k:'稍慢',v:5.5},{k:'考試',v:6.15},{k:'稍快',v:7.0}];
+const NUMS = ['いち','に','さん','よん'];
+const store = {
+  get(k,d){try{const v=localStorage.getItem('n3listen_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('n3listen_'+k,JSON.stringify(v))}catch(e){}}
+};
+let target = store.get('target', 5.5);
+let samples = store.get('samples', []).filter(x=>x>=4&&x<=12); // 每 1.0 rate 實測的 拍/秒
+function calibVal(){ if(!samples.length) return 0; const s=[...samples].sort((a,b)=>a-b); return s[Math.floor(s.length/2)]; }
+try{ if(localStorage.getItem('n3listen_answers') && !localStorage.getItem('n3listen_answers_0')){ localStorage.setItem('n3listen_answers_0', localStorage.getItem('n3listen_answers')); } }catch(e){}
+let mode = store.get('mode','rec');
+let answers = store.get('answers_'+setIdx, {});
+let peeked = {};
+let cur = Math.min(store.get('cur_'+setIdx, 0), DATA.length-1);
+let voices = [], vsel = store.get('voices', {});
+let playToken = 0;
+const synth = window.speechSynthesis;
+
+/* ---------- voices ---------- */
+function loadVoices(){
+  if(!synth) return;
+  voices = synth.getVoices().filter(v => /^ja/i.test(v.lang));
+  const good = v => /enhanced|premium|拡張|強化|高品質|siri|neural|natural/i.test(v.name) ? 1 : 0;
+  voices.sort((a,b)=>good(b)-good(a));
+  const fem = /kyoko|o-ren|haruka|nanami|ayumi|sayaka|mizuki|female|女/i;
+  const mal = /otoya|hattori|ichiro|keita|daichi|male|男/i;
+  const pick = re => (voices.find(v=>re.test(v.name)) || voices[0]);
+  const def = {N: pick(fem), M: pick(mal), F: pick(fem)};
+  ['N','M','F'].forEach(s=>{
+    const el = document.getElementById('v'+s);
+    el.innerHTML = voices.map(v=>`<option value="${v.voiceURI}">${v.name}</option>`).join('') || '<option value="">（瀏覽器沒有列出日文語音，用預設）</option>';
+    const saved = voices.find(v=>v.voiceURI===vsel[s]);
+    el.value = (saved || def[s] || {}).voiceURI || '';
+    el.onchange = ()=>{ vsel[s]=el.value; store.set('voices',vsel); };
+  });
+}
+function voiceFor(s){
+  const uri = document.getElementById('v'+s).value;
+  return voices.find(v=>v.voiceURI===uri) || voices[0] || null;
+}
+function pitchFor(s){
+  // 若男女聲是同一個語音，用音高區分
+  const m = voiceFor('M'), f = voiceFor('F');
+  const distinct = m && f && m.voiceURI!==f.voiceURI;
+  if(distinct) return 1;
+  return s==='M'?0.5:(s==='F'?1.15:1);   // 只有女聲時，用低音高模擬男聲
+}
+
+/* ---------- speed ---------- */
+function currentRate(){
+  const base = calibVal() || 7.0;   // 還沒量過時先假設 rate 1.0 ≈ 7 拍/秒
+  return Math.max(0.4, Math.min(1.6, target/base));
+}
+function renderSpeeds(){
+  document.getElementById('speeds').innerHTML = SPEEDS.map(s=>
+    `<button class="${s.v===target?'on':''}" data-v="${s.v}"><b>${s.k}</b>${s.v} 拍/秒</button>`).join('');
+  document.querySelectorAll('#speeds button').forEach(b=>b.onclick=()=>{
+    target = +b.dataset.v; store.set('target',target); renderSpeeds();
+  });
+}
+
+/* ---------- playback ---------- */
+const player = new Audio(); player.preload='auto';
+/* ---------- 離線音檔 ---------- */
+const AUD_CACHE = 'n3listen-audio';
+const blobMap = {};   // 音檔網址 → 已下載的 blob 網址
+function allAudio(){
+  const s = new Set();
+  SETS.forEach(st=>st.qs.forEach(q=>[q.no,q.intro,...q.lines,q.question,...(q.opts||[])].forEach(x=>{ if(x&&x.a) s.add(x.a); })));
+  NUMAUD.forEach(x=>x.a&&s.add(x.a));
+  return [...s];
+}
+function setDl(msg){ const el=document.getElementById('dlMsg'); if(el) el.textContent=msg; }
+async function loadCached(){
+  if(!('caches' in window)) { setDl('這個瀏覽器不支援離線下載'); return; }
+  try{
+    const c = await caches.open(AUD_CACHE), list = allAudio(); let n=0;
+    for(const u of list){
+      if(blobMap[u]){ n++; continue; }
+      const r = await c.match(u);
+      if(r){ blobMap[u] = URL.createObjectURL(await r.blob()); n++; }
+    }
+    setDl(n===list.length ? `✅ 已下載全部 ${n} 段，沒網路也能聽` : (n ? `已下載 ${n}/${list.length} 段` : '尚未下載（目前需要網路）'));
+  }catch(e){ setDl('讀取離線音檔失敗'); }
+}
+async function downloadAll(){
+  if(!('caches' in window)) return;
+  const btn=document.getElementById('dlBtn'); btn.disabled=true;
+  try{
+    const c = await caches.open(AUD_CACHE), list = allAudio(); let done=0, fail=0;
+    // 清掉舊版留下、現在用不到的音檔
+    const want = new Set(list.map(u=>new URL(u, location.href).href));
+    for(const k of await c.keys()){ if(!want.has(k.url)) await c.delete(k); }
+    let i=0;
+    async function worker(){
+      while(i<list.length){
+        const u=list[i++];
+        try{
+          let r = await c.match(u);
+          if(!r){ const net = await fetch(u); if(!net.ok) throw 0; await c.put(u, net.clone()); r = net; }
+          if(!blobMap[u]) blobMap[u] = URL.createObjectURL(await r.blob());
+          done++;
+        }catch(e){ fail++; }
+        setDl(`下載中… ${done}/${list.length}`);
+      }
+    }
+    await Promise.all([worker(),worker(),worker(),worker()]);
+    setDl(fail ? `下載完成 ${done}/${list.length}，有 ${fail} 段失敗，請再按一次` : `✅ 已下載全部 ${done} 段，沒網路也能聽`);
+  }catch(e){ setDl('下載失敗，請確認有網路後再試'); }
+  btn.disabled=false;
+}
+function stopAll(){ playToken++; if(synth) synth.cancel(); try{player.pause()}catch(e){} markSpeaking(null); }
+function playAudio(item, token){
+  return new Promise(res=>{
+    if(token!==playToken) return res();
+    const r = Math.max(0.5, Math.min(2, target/(item.nm||5.6)));
+    player.src = blobMap[item.a] || item.a;
+    player.defaultPlaybackRate = r; player.playbackRate = r;
+    player.preservesPitch = true; player.webkitPreservesPitch = true;
+    let fin=false; const done=()=>{ if(fin) return; fin=true; res(); };
+    player.onended = done; player.onerror = done; player.onpause = ()=>{ if(token!==playToken) done(); };
+    player.onplaying = ()=>{ player.playbackRate = r; markSpeaking(item); };
+    const pr = player.play(); if(pr) pr.catch(done);
+    document.getElementById('meter').textContent = `錄音播放：約 ${target} 拍/秒`;
+  });
+}
+function speakOne(item, token){
+  if(item.a && mode==='rec') return playAudio(item, token);
+  return new Promise(res=>{
+    if(token!==playToken) return res();
+    const u = new SpeechSynthesisUtterance(item.t);
+    u.lang='ja-JP';
+    const v = voiceFor(item.s); if(v) u.voice=v;
+    const rate = currentRate();
+    u.rate = rate; u.pitch = pitchFor(item.s);
+    let t0 = 0, fin = false;
+    u.onstart = ()=>{ t0 = performance.now(); markSpeaking(item); };
+    const done = (ok)=>{
+      if(fin) return; fin = true;
+      // 只用「正常唸完」的句子校準；被停止／中斷的不算
+      if(ok && token===playToken && t0 && item.m >= 10){
+        const sec = (performance.now()-t0)/1000;
+        const mps = item.m/sec, b = mps/rate;
+        if(b>=4 && b<=12){
+          samples.push(b); if(samples.length>7) samples.shift();
+          store.set('samples', samples);
+        }
+        document.getElementById('meter').textContent = `實測語速：${mps.toFixed(1)} 拍/秒`;
+      }
+      res();
+    };
+    u.onend = ()=>done(true); u.onerror = ()=>done(false);
+    synth.speak(u);
+  });
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+async function playSeq(seq){
+  stopAll();
+  const token = playToken;
+  for(const it of seq){
+    if(token!==playToken) return;
+    await speakOne(it, token);
+    if(token!==playToken) return;
+    await wait(it.pause ?? 450);
+  }
+  markSpeaking(null);
+}
+function N(t,pause){ return {s:'N',t,m:0,pause}; }
+function buildSeq(q, i){
+  const seq = [{...q.no, pause:500}];
+  if(q.type===1 || q.type===2){
+    seq.push({...q.intro, pause: q.type===2?1500:900});
+    q.lines.forEach(l=>seq.push(l));
+    seq.push({...q.question, pause:300});
+  } else if(q.type===3){
+    if(q.intro) seq.push({...q.intro, pause:800});
+    q.lines.forEach(l=>seq.push({...l,pause:1500}));
+    seq.push({...q.question, pause:600});
+    q.opts.forEach((o,k)=>{ seq.push({...NUMAUD[k],pause:250}); seq.push({...o,pause:700}); });
+  } else if(q.type===4){
+    seq.push({...q.intro, pause:800});
+    q.opts.forEach((o,k)=>{ seq.push({...NUMAUD[k],pause:250}); seq.push({...o,pause:700}); });
+  } else {
+    q.lines.forEach(l=>seq.push({...l,pause:800}));
+    q.opts.forEach((o,k)=>{ seq.push({...NUMAUD[k],pause:250}); seq.push({...o,pause:700}); });
+  }
+  return seq;
+}
+function markSpeaking(item){
+  document.querySelectorAll('.ln').forEach(el=>el.classList.toggle('speaking', !!item && el.dataset.t===item.t));
+}
+
+/* ---------- render ---------- */
+function lineHTML(l, label){
+  const who = label || (l.s==='M'?'男':l.s==='F'?'女':'旁');
+  return `<div class="ln" data-t="${l.t.replace(/"/g,'&quot;')}">
+    <span class="who ${label?'N':l.s}">${who}</span>
+    <div class="tx"><div class="ja">${l.h}</div>${l.z?`<div class="zh">${l.z}</div>`:''}</div>
+    <button data-play="${l.t.replace(/"/g,'&quot;')}" data-s="${l.s}">▶</button></div>`;
+}
+function scriptHTML(q){
+  let h = '';
+  if(q.intro) h += lineHTML(q.intro);
+  q.lines.forEach(l=>h+=lineHTML(l));
+  if(q.question) h += lineHTML(q.question);
+  if(q.opts) q.opts.forEach((o,k)=>h+=lineHTML(o, String(k+1)));
+  return h;
+}
+function render(){
+  const q = DATA[cur], a = answers[cur];
+  const answered = a !== undefined;
+  const isText = q.type<=2;
+  let ch = '';
+  if(isText){
+    ch = `<div class="choices">${q.choices.map((c,k)=>`<button data-k="${k}" class="${answered?(k===q.answer?'ok':(k===a?'ng':'')):''}" ${answered?'disabled':''}><span class="n">${k+1}</span>${c}</button>`).join('')}</div>`;
+  } else {
+    ch = `<div class="choices row">${q.opts.map((c,k)=>`<button data-k="${k}" class="${answered?(k===q.answer?'ok':(k===a?'ng':'')):''}" ${answered?'disabled':''}>${k+1}</button>`).join('')}</div>`;
+  }
+  let after = '';
+  if(answered){
+    const ok = a===q.answer;
+    after = `<div class="res ${ok?'ok':'ng'}">${ok?'⭕ 答對了':'❌ 答錯了，正確答案是 '+(q.answer+1)}</div>
+      <div class="hint">點 ▶ 可以一句一句重聽；紫色字是口語縮約音。</div>
+      <div class="script">${scriptHTML(q)}</div>
+      <div class="exp"><b>解說</b><br>${q.explain}</div>`;
+  } else if(peeked[cur]){
+    after = `<div class="hint" style="margin-top:10px">（偷看原文中，作答後會顯示翻譯和解說）</div>
+      <div class="script">${scriptHTML({...q, lines:q.lines.map(l=>({...l,z:''})), intro:q.intro?{...q.intro,z:''}:null, question:q.question?{...q.question,z:''}:null, opts:q.opts?q.opts.map(o=>({...o,z:''})):null})}</div>`;
+  }
+  document.getElementById('qcard').innerHTML = `
+    <span class="tag">${TYPES[q.type]}</span>
+    <div class="qno">${cur+1} 番</div>
+    <div class="hint">${TYPE_HINT[q.type]}</div>
+    <div class="ctrl">
+      <button class="play" id="playBtn">▶ 播放</button>
+      <button class="stop" id="stopBtn">■ 停止</button>
+      ${answered?'':`<button class="peek" id="peekBtn">看原文</button>`}
+    </div>
+    ${ch}${after}`;
+  document.getElementById('playBtn').onclick = ()=>playSeq(buildSeq(q,cur));
+  document.getElementById('stopBtn').onclick = stopAll;
+  const pk = document.getElementById('peekBtn');
+  if(pk) pk.onclick = ()=>{ peeked[cur]=true; render(); };
+  document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{
+    if(answers[cur]!==undefined) return;
+    answers[cur] = +b.dataset.k; store.set('answers_'+setIdx,answers); render(); renderGrid();
+  });
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{
+    const t=b.dataset.play, s=b.dataset.s;
+    const all=[q.intro,...q.lines,q.question,...(q.opts||[])].filter(Boolean);
+    const it = all.find(x=>x.t===t) || {s,t,m:0};
+    playSeq([{...it,pause:0}]);
+  });
+  store.set('cur_'+setIdx,cur);
+}
+function renderGrid(){
+  document.getElementById('grid').innerHTML = DATA.map((q,i)=>{
+    const a=answers[i]; const c = a===undefined?'':(a===q.answer?'ok':'ng');
+    return `<button class="${c} ${i===cur?'cur':''}" data-i="${i}">${i+1}</button>`;
+  }).join('');
+  document.querySelectorAll('#grid button').forEach(b=>b.onclick=()=>{ stopAll(); cur=+b.dataset.i; render(); renderGrid(); window.scrollTo(0,0); });
+  const done = Object.keys(answers).length;
+  const right = Object.entries(answers).filter(([i,a])=>DATA[i] && DATA[i].answer===a).length;
+  document.getElementById('score').textContent = `已作答 ${done}/${DATA.length}　答對 ${right}`;
+  document.getElementById('hdrScore').textContent = `${right}/${DATA.length}`;
+}
+document.getElementById('prev').onclick=()=>{ if(cur>0){stopAll();cur--;render();renderGrid();window.scrollTo(0,0);} };
+document.getElementById('next').onclick=()=>{ if(cur<DATA.length-1){stopAll();cur++;render();renderGrid();window.scrollTo(0,0);} };
+document.getElementById('reset').onclick=()=>{ answers={}; peeked={}; store.set('answers_'+setIdx,answers); render(); renderGrid(); };
+
+document.getElementById('resetSpeed').onclick=e=>{e.preventDefault();samples=[];store.set('samples',samples);document.getElementById('meter').textContent='實測語速：已重設';};
+try{localStorage.removeItem('n3listen_calib')}catch(e){}
+if(!synth){ document.getElementById('warn').style.display='block'; }
+else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+function renderSets(){
+  document.getElementById('sets').innerHTML = SETS.map((s,i)=>`<button class="${i===setIdx?'on':''}" data-i="${i}">${s.name}（${s.qs.length}題）</button>`).join('');
+  document.querySelectorAll('#sets button').forEach(b=>b.onclick=()=>{
+    stopAll(); setIdx=+b.dataset.i; try{localStorage.setItem('n3listen_set',setIdx)}catch(e){}
+    DATA=SETS[setIdx].qs; answers=store.get('answers_'+setIdx,{}); peeked={};
+    cur=Math.min(store.get('cur_'+setIdx,0),DATA.length-1);
+    renderSets(); render(); renderGrid(); window.scrollTo(0,0);
+  });
+}
+function renderModes(){
+  document.getElementById('modes').innerHTML = [['rec','🎙️ 錄音版（男女聲）'],['tts','📱 手機語音（較自然）']].map(([k,l])=>`<button class="${k===mode?'on':''}" data-k="${k}">${l}</button>`).join('');
+  document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{ stopAll(); mode=b.dataset.k; store.set('mode',mode); renderModes(); });
+}
+renderSets(); renderModes(); renderSpeeds(); render(); renderGrid();
+document.getElementById('dlBtn').onclick = downloadAll;
+loadCached();
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('listen-sw.js').catch(()=>{}); }catch(e){} }
+</script>
+</body>
+</html>
