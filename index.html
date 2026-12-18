@@ -43,6 +43,8 @@ main{max-width:760px;margin:auto;padding:8px 16px 60px}
 .ex.open .more{display:block}
 .hint{font-size:12px;color:#7aa39a}
 .cmp{background:var(--pink);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;margin:0 16px 16px}
+.prac{margin:-6px 16px 16px;display:flex;flex-wrap:wrap;gap:8px}.prac:empty{display:none}
+.prac a{flex:1 1 auto;text-align:center;text-decoration:none;color:#fff;background:var(--coral);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700}
 .empty{text-align:center;color:#5e8a80;padding:40px}
 /* animations */
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
@@ -2796,11 +2798,17 @@ function render(){
     <div class="sec"><span class="lab">例句</span> <span class="hint">（點句子看讀音＋拆解）</span>
     ${c.ex.map(e=>`<div class="ex" onclick="this.classList.toggle('open')"><div class="jp">${RB(e.jp)}</div><div class="zh">${e.zh}</div><div class="more">${e.kana}<br>👉 ${e.why}</div></div>`).join('')}</div>
     ${c.diff?`<div class="sec"><span class="lab diffl">⚖️ 易混辨析</span><table class="diff">${c.diff.rows.map(r=>`<tr><th>${RB(r[0])}</th><td>${RB(r[1])}<span class="dex">${RB(r[2])}</span></td></tr>`).join('')}</table>${c.diff.key?`<div class="dkey">🔑 ${RB(c.diff.key)}</div>`:''}</div>`:''}
-    <div class="cmp">${RB(c.cmp)}</div></section>`;
+    <div class="cmp">${RB(c.cmp)}</div><div class="prac" id="prac"></div></section>`;
+  pracFill(c.no);
   pinfo.textContent=`${c.no}　(${cur+1} / ${flat.length})`;
   prevB.disabled=cur===0;nextB.disabled=cur===flat.length-1;
   window.scrollTo(0,0);
 }
+/* 練習題：讀背書小幫手的題庫清單（banks/index.json 的 refs），有這個句型的題庫就放連結 */
+const TEKI='/Tekisuto/';let pracMap=null,pracLoad=null;
+function pracGet(){if(pracLoad)return pracLoad;pracLoad=fetch(TEKI+'banks/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{files:[]}).then(j=>{const m={};(j.files||[]).forEach(f=>(f.refs||[]).forEach(r=>{const x=/穩紮穩打N3\s*\d+-(\d+|K\d)/.exec(r);if(!x)return;(m[x[1]]=m[x[1]]||[]).some(y=>y.file===f.file)||m[x[1]].push(f)}));pracMap=m;return m}).catch(()=>(pracMap={}));return pracLoad}
+function pracFill(no){pracGet().then(m=>{const el=document.getElementById('prac');if(!el||(flat[cur]&&flat[cur].c.no!==no))return;
+  el.innerHTML=(m[no]||[]).map(f=>`<a href="${TEKI}?bank=banks/${encodeURIComponent(f.file)}" target="_blank" rel="noopener">🎯 練習題：${esc(f.title.replace(/^日文\s*/,''))}</a>`).join('')})}
 function updPin(){const b=document.getElementById('pinT');b.textContent='📌 釘選（'+pins.size+'）'+(pinMode?' ✕':'');b.classList.toggle('on',pinMode)}
 function togglePin(no){
   if(pins.has(no))pins.delete(no);else pins.add(no);
@@ -2863,6 +2871,9 @@ document.addEventListener('keydown',e=>{if(e.target===q)return;if(e.key==='Arrow
 let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>70)go(d<0?1:-1)});
 buildNav();updPin();build();render();
+/* 網址 #句型編號（例：#05、#K1）直接開那一張；背書小幫手的出處連結用這個 */
+function hashCard(){const no=decodeURIComponent(location.hash.slice(1)).trim();if(!no)return null;let hit=null;UNITS.forEach(u=>u.cards.forEach(c=>{if(c.no.toLowerCase()===no.toLowerCase())hit=c}));return hit}
+window.addEventListener('hashchange',()=>{const c=hashCard();if(c){openCard(c);if(typeof closeHome==='function')closeHome()}});
 
 /* ===== 開場動畫 + 首頁 ===== */
 const intro=document.getElementById('intro'),home=document.getElementById('home');
@@ -2918,10 +2929,14 @@ let introDone=false;
 function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>intro.remove(),800)}
 intro.onclick=endIntro;
 renderHome(true);home.classList.remove('out');
-{const bar=document.getElementById('ldb'),pc=document.getElementById('ldp'),lb=document.getElementById('ldl');const T0=performance.now(),DUR=4200;
+/* 開場動畫一天只播一次；從連結直接開某張卡也不播 */
+{const hc=hashCard();let seen=false;const today=new Date().toDateString();try{seen=localStorage.getItem('n3intro')===today;localStorage.setItem('n3intro',today)}catch(e){}
+ if(hc){introDone=true;intro.remove();openCard(hc);closeHome()}else if(seen){introDone=true;intro.remove()}}
+if(!introDone){const bar=document.getElementById('ldb'),pc=document.getElementById('ldp'),lb=document.getElementById('ldl');const T0=performance.now(),DUR=4200;
  (function tick(now){if(introDone)return;const t=now-T0,p=Math.min(1,t/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;bar.style.width=(e*100)+'%';
   if(p<1)pc.textContent=Math.round(e*100)+'%';else lb.textContent='準備OK！✨';
   if(t>6800){endIntro();return}requestAnimationFrame(tick)})(T0)}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('listen-sw.js').catch(()=>{})}catch(e){}}
 </script>
 </body>
 </html>

@@ -70,6 +70,8 @@ main{padding:12px 14px;max-width:640px;margin:0 auto}
 .grid button.ng{background:var(--ngbg);color:var(--ng)}
 .score{font-size:14px;color:var(--sub);display:flex;justify-content:space-between;margin-top:10px}
 .score button{border:none;background:none;color:var(--sub);text-decoration:underline;font-size:13px}
+.score{flex-wrap:wrap;align-items:center}#score{white-space:nowrap}
+.score #retryWrong{order:3;flex-basis:100%;margin-top:10px;color:#fff;background:#e0675f;text-decoration:none;border-radius:12px;padding:10px;font-size:15px;font-weight:700}
 .warn{background:var(--ngbg);color:var(--ng);padding:10px;border-radius:10px;font-size:14px;display:none;margin-bottom:10px}
 </style>
 </head>
@@ -95,7 +97,7 @@ main{padding:12px 14px;max-width:640px;margin:0 auto}
   <div class="nav"><button id="prev">← 上一題</button><button id="next">下一題 →</button></div>
   <div class="card" style="margin-top:12px">
     <div class="grid" id="grid"></div>
-    <div class="score"><span id="score"></span><button id="reset">清除作答紀錄</button></div>
+    <div class="score"><span id="score"></span><button id="retryWrong" hidden></button><button id="reset">清除作答紀錄</button></div>
   </div>
   <div style="font-size:11px;color:var(--sub);text-align:center;margin:8px 0 20px">題目為原創，音檔為 AI 合成（Microsoft Edge 朗讀：Nanami／Keita）。真人錄音請以教材附音檔為主。</div>
 </main>
@@ -378,9 +380,18 @@ function renderGrid(){
   const right = Object.entries(answers).filter(([i,a])=>DATA[i] && DATA[i].answer===a).length;
   document.getElementById('score').textContent = `已作答 ${done}/${DATA.length}　答對 ${right}`;
   document.getElementById('hdrScore').textContent = `${right}/${DATA.length}`;
+  const rw=document.getElementById('retryWrong'), nWrong=done-right;
+  rw.hidden=!nWrong; rw.textContent=`🔁 重做錯題（${nWrong}）`;
 }
 document.getElementById('prev').onclick=()=>{ if(cur>0){stopAll();cur--;render();renderGrid();window.scrollTo(0,0);} };
 document.getElementById('next').onclick=()=>{ if(cur<DATA.length-1){stopAll();cur++;render();renderGrid();window.scrollTo(0,0);} };
+/* 重做錯題：只清掉答錯的作答（答對的保留），跳到第一題錯題 */
+document.getElementById('retryWrong').onclick=()=>{
+  const wr=Object.keys(answers).map(Number).filter(i=>DATA[i]&&answers[i]!==DATA[i].answer).sort((a,b)=>a-b);
+  if(!wr.length) return;
+  wr.forEach(i=>{ delete answers[i]; delete peeked[i]; });
+  store.set('answers_'+setIdx,answers); stopAll(); cur=wr[0]; render(); renderGrid(); window.scrollTo(0,0);
+};
 document.getElementById('reset').onclick=()=>{ answers={}; peeked={}; store.set('answers_'+setIdx,answers); render(); renderGrid(); };
 
 document.getElementById('resetSpeed').onclick=e=>{e.preventDefault();samples=[];store.set('samples',samples);document.getElementById('meter').textContent='實測語速：已重設';};
