@@ -5,7 +5,6 @@
 """
 import asyncio, hashlib, json, os, re, subprocess, sys
 import edge_tts, pykakasi
-from data import Q
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -101,15 +100,13 @@ def build_set(qs, target):
         out.append(o)
     return out
 
-# 每題正確答案的位置（打散，避免都在同一個位置）
-TARGET = [2, 1, 0, 3, 1,        # 問題1 課題理解
-          1, 3, 0, 2, 2,        # 問題2 ポイント理解
-          3, 1,                 # 問題3 概要理解（4 選項）
-          1, 2, 0,              # 問題4 発話表現
-          2, 0, 1, 1, 0]        # 問題5 即時応答
-assert len(TARGET) == len(Q), (len(TARGET), len(Q))
-
-sets = [{'name': '第1回', 'qs': build_set(Q, TARGET)}]
+import importlib
+sets = []
+for i, mn in enumerate(['data', 'data2', 'data3', 'data4', 'data5'], 1):
+    m = importlib.import_module(mn)
+    t = m.TARGET if hasattr(m, 'TARGET') else [2,1,0,3,1, 1,3,0,2,2, 3,1, 1,2,0, 2,0,1,1,0]
+    assert len(t) == len(m.Q), (mn, len(t), len(m.Q))
+    sets.append({'name': f'第{i}回', 'qs': build_set(m.Q, t)})
 nums = [line('N', t, speak=t) for t in ['いち。', 'に。', 'さん。', 'よん。']]
 
 asyncio.run(synth_all())
