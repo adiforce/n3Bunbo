@@ -227,7 +227,7 @@ main{padding-bottom:90px}
 /* 開場＋首頁 */
 body.lock{overflow:hidden}
 #intro,#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;background:var(--bg);transition:opacity .7s}
-#intro{z-index:300;justify-content:center}
+#intro{z-index:300;justify-content:center}.noin #intro{display:none}
 #home{z-index:200;overflow-y:auto;justify-content:flex-start;padding:20px 0 40px}
 #intro.out,#home.out{opacity:0;pointer-events:none}
 #stage{width:min(94vw,520px,calc((100vh - 110px)*1.25),calc((100dvh - 110px)*1.25));aspect-ratio:300/240;border-radius:26px;overflow:hidden;border:3px solid var(--pink);box-shadow:0 6px 0 var(--pink)}
@@ -384,6 +384,7 @@ main{max-width:600px;padding:6px 14px 110px}
 </head>
 <body class="lock">
 <div id="home" class="out"></div>
+<script>if(location.hash.length>1)document.documentElement.classList.add("noin")</script>
 <div id="intro"><div id="stage"></div><div id="ld"><div id="ldl">読み込み中… <span id="ldp">0%</span></div><div class="bar"><i id="ldb"></i></div></div><div id="skip">點一下可跳過</div></div>
 <header>
   <h1 id="homeBtn" title="回首頁">🍀 N3 文法小卡</h1>
@@ -3007,11 +3008,12 @@ let introDone=false;
 function endIntro(){if(introDone)return;introDone=true;intro.classList.add('out');setTimeout(()=>intro.remove(),800)}
 intro.onclick=endIntro;
 renderHome(true);home.classList.remove('out');
-/* 開場動畫一天只播一次；從連結直接開某張卡也不播 */
+/* 開場動畫：每天第一次播完整版（約 7 秒），之後播快版（約 2 秒）；從連結直接開某張卡不播 */
+let introRate=1;
 {const hc=hashCard();let seen=false;const today=new Date().toDateString();try{seen=localStorage.getItem('n3intro')===today;localStorage.setItem('n3intro',today)}catch(e){}
- if(hc){introDone=true;intro.remove();openCard(hc);closeHome()}else if(seen){introDone=true;intro.remove()}}
+ if(hc){introDone=true;intro.remove();openCard(hc);closeHome()}else if(seen){introRate=3.2;intro.getAnimations({subtree:true}).forEach(a=>a.playbackRate=introRate)}}
 if(!introDone){const bar=document.getElementById('ldb'),pc=document.getElementById('ldp'),lb=document.getElementById('ldl');const T0=performance.now(),DUR=4200;
- (function tick(now){if(introDone)return;const t=now-T0,p=Math.min(1,t/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;bar.style.width=(e*100)+'%';
+ (function tick(now){if(introDone)return;const t=(now-T0)*introRate,p=Math.min(1,t/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;bar.style.width=(e*100)+'%';
   if(p<1)pc.textContent=Math.round(e*100)+'%';else lb.textContent='準備OK！✨';
   if(t>6800){endIntro();return}requestAnimationFrame(tick)})(T0)}
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('listen-sw.js').catch(()=>{})}catch(e){}}
