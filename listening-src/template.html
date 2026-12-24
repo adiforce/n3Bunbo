@@ -268,14 +268,21 @@ function speakOne(item, token){
       }
       res();
     };
-    u.onend = ()=>done(true); u.onerror = ()=>done(false);
+    u.onend = ()=>done(true);
+    u.onerror = (e)=>{ document.getElementById('meter').textContent = '手機語音失敗（'+((e&&e.error)||'未知')+'）。請改用「錄音版」，或到手機設定安裝日文語音'; done(false); };
+    try{ synth.resume(); }catch(e){}
     synth.speak(u);
+    // 5 秒內完全沒開始唸 → 多半是這支手機沒有日文語音
+    setTimeout(()=>{ if(!t0 && !fin && token===playToken && !synth.speaking){ document.getElementById('meter').textContent = '手機語音沒有聲音：這支手機可能沒有日文語音。請改用「🎙️ 錄音版」'; done(false); } }, 5000);
   });
 }
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 async function playSeq(seq){
   stopAll();
   const token = playToken;
+  // 手機瀏覽器 cancel() 後馬上 speak() 常常會被吞掉，稍等一下
+  if(mode!=='rec') await wait(150);
+  if(token!==playToken) return;
   for(const it of seq){
     if(token!==playToken) return;
     await speakOne(it, token);
