@@ -227,10 +227,12 @@ async function downloadAll(){
   btn.disabled=false;
 }
 function stopAll(){ playToken++; if(synth) synth.cancel(); try{player.pause()}catch(e){} markSpeaking(null); }
+// 每個聲音用固定倍率（該聲音全部音檔的中位數），避免逐句校正造成忽快忽慢
+const VOICE_NM = {N:7.58, F:6.63, M:7.18};
 function playAudio(item, token){
   return new Promise(res=>{
     if(token!==playToken) return res();
-    const r = Math.max(0.5, Math.min(2, target/(item.nm||5.6)));
+    const r = Math.max(0.5, Math.min(2, target/(VOICE_NM[item.s]||7)));
     player.src = blobMap[item.a] || item.a;
     player.defaultPlaybackRate = r; player.playbackRate = r;
     player.preservesPitch = true; player.webkitPreservesPitch = true;
