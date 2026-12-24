@@ -278,10 +278,12 @@ function speakOne(item, token){
 }
 const wait = ms => new Promise(r=>setTimeout(r,ms));
 async function playSeq(seq){
+  const was = !!(synth && (synth.speaking || synth.pending));
   stopAll();
   const token = playToken;
-  // 手機瀏覽器 cancel() 後馬上 speak() 常常會被吞掉，稍等一下
-  if(mode!=='rec') await wait(150);
+  // 手機瀏覽器 cancel() 後馬上 speak() 常常會被吞掉：只有「正在唸」時才稍等。
+  // 平常不能等，iOS 要求第一次 speak() 必須在按下按鈕的當下呼叫。
+  if(mode!=='rec' && was) await wait(150);
   if(token!==playToken) return;
   for(const it of seq){
     if(token!==playToken) return;
